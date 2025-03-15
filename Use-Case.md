@@ -1,4 +1,4 @@
-# Projektbeschreibung & Problemstellung
+## Projektbeschreibung & Problemstellung
 
 Herz-Kreislauf-Erkrankungen sind weltweit eine der häufigsten Todesursachen. Insbesondere Herzinfarkte treten oft plötzlich auf, obwohl viele Risikofaktoren bereits im Vorfeld identifizierbar sind. Eine frühzeitige Einschätzung des individuellen Risikos kann dazu beitragen, präventive Maßnahmen zu ergreifen und schwerwiegende gesundheitliche Folgen zu vermeiden.
 
@@ -8,7 +8,7 @@ Die Ärzte erhalten eine transparente Einschätzung und können auf dieser Grund
 
 Es ist wichtig zu betonen, dass das Modell keine eigenständige Diagnose stellt. Vielmehr dient es als zusätzliche Entscheidungsunterstützung, ähnlich einer zweiten Meinung.
 
-# Stakeholder
+## Stakeholder
 
 * **Patienten:** Können freiwillig entscheiden, ob ihre Daten analysiert werden sollen
 
