@@ -2,7 +2,7 @@ Willkommen im Entwickler-Wiki! Hier findest du alle wichtigen Informationen zu u
 
 ## Inhaltsverzeichnis
 
-1. [Use Case](Use Case)
+1. [Use Case](Use-Case)
 2. [Systemarchitektur](Systemarchitektur)
 3. [Datengrundlage](Datengrundlage)
 4. [Modellentwicklung](Modellentwicklung)
