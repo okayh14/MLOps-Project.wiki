@@ -2,7 +2,6 @@ API Entwicklung mit FastAPI
 
 !struktur überlegen!
 
-
 ***
 
 # Data Service
@@ -23,52 +22,39 @@ API Entwicklung mit FastAPI
 
 ### 3.3 Exploration
 
-data exploration skript 
+! data exploration skript siehe backend/data_service/data_exploration.ipynb
 
-erkenntnisse hier niederschreiben
-
-grafiken einfügen
-
-
+- erkenntnisse hier niederschreiben
+- grafiken einfügen
 
 ### 3.4 Feature Engineering
 
-blood_pressure aufgeteilt in systolic_blood_pressure und diastolic_blood_pressure
-
-
+! siehe backend/data_service/data_preparation.py
+- blood_pressure aufgeteilt in systolic_blood_pressure und diastolic_blood_pressure
 
 ### 3.5 Versionierung der Daten 
 
 - Datenbank
 
-
 ***
-
 
 # Model Service
 
 ### 4.1 Auswahl und Training der Modelle
 
-
-
 ### 4.2 Modellbewertung und Evaluierung 
 
-precision, rec, roc
-
-fokus auf recall statt precision, besser fehlalarm als jmd nicht zu erkennen
-
-
+- precision, rec, roc
+- fokus auf recall statt precision, besser fehlalarm als jmd nicht zu erkennen
 
 ### 4.3 Hypterparameteroptimierung
 
-
-
 ### 4.4 Modell-Tracking und Dokumentation (MLFlow)
 
+- screens von der mlflow ui hinzufügen
 
 ***
 
-
 # Orchestrator
 
-
+! siehe backend/Orchestrator/orchestrator.py
