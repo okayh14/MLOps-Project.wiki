@@ -7,5 +7,5 @@ Willkommen im Entwickler-Wiki! Hier findest du alle wichtigen Informationen zu u
 3. [Backend](Backend)
 4. [Frontend](Frontend)
 5. [Deployment](Deployment)
-6. [CI/CD](CI/CD)
+6. [CI/CD](CI%2FCD.md)
 7. [Qualitätssicherung](Qualitätssicherung)
