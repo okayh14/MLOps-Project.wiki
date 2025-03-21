@@ -5,11 +5,11 @@ API Entwicklung mit FastAPI
 
 # Data Service
 
-3.1 Beschreibung des Datensatzes
+### 3.1 Beschreibung des Datensatzes
 
 
 
-3.2 Datenvorverarbeitung und -bereinigung
+### 3.2 Datenvorverarbeitung und -bereinigung
 
 nullwerte entfernen
 
@@ -23,7 +23,7 @@ ergebnis spalte entfernen (wichtig: optional -> für training da lassen, für in
 
 
 
-3.3 Exploration
+### 3.3 Exploration
 
 data exploration skript 
 
@@ -33,13 +33,13 @@ grafiken einfügen
 
 
 
-3.4 Feature Engineering
+### 3.4 Feature Engineering
 
 blood_pressure aufgeteilt in systolic_blood_pressure und diastolic_blood_pressure
 
 
 
-3.5 Versionierung der Daten 
+### 3.5 Versionierung der Daten 
 
 - Datenbank
 
@@ -47,21 +47,23 @@ blood_pressure aufgeteilt in systolic_blood_pressure und diastolic_blood_pressur
 
 # Model Service
 
-4.1 Auswahl und Training der Modelle
+### 4.1 Auswahl und Training der Modelle
 
 
 
-4.2 Modellbewertung und Evaluierung 
+### 4.2 Modellbewertung und Evaluierung 
+
 precision, rec, roc
+
 fokus auf recall statt precision, besser fehlalarm als jmd nicht zu erkennen
 
 
 
-4.3 Hypterparameteroptimierung
+### 4.3 Hypterparameteroptimierung
 
 
 
-4.4 Modell-Tracking und Dokumentation (MLFlow)
+### 4.4 Modell-Tracking und Dokumentation (MLFlow)
 
 
 
