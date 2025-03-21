@@ -1,27 +1,25 @@
 API Entwicklung mit FastAPI
 
-! struktur überlegen!
+!struktur überlegen!
 
+
+***
 
 # Data Service
 
 ### 3.1 Beschreibung des Datensatzes
 
-
+! initialer datensatz siehe backend/data_service/data.csv
 
 ### 3.2 Datenvorverarbeitung und -bereinigung
 
-nullwerte entfernen
-
-duplikate entfernen
-
-spalten namen standardisieren lower case und _
-
-patient id entfernen
-
-ergebnis spalte entfernen (wichtig: optional -> für training da lassen, für inference später entfernen!)
-
-
+! datenvorverarbeitungsschritte siehe backend/data_service/data_preparation.py
+- erwähnen dass das in der file zu finden ist
+- nullwerte entfernen
+- duplikate entfernen
+- spalten namen standardisieren lower case und _
+- patient id entfernen
+- ergebnis spalte entfernen (wichtig: optional -> für training da lassen, für inference später entfernen!)
 
 ### 3.3 Exploration
 
@@ -44,6 +42,8 @@ blood_pressure aufgeteilt in systolic_blood_pressure und diastolic_blood_pressur
 - Datenbank
 
 
+***
+
 
 # Model Service
 
@@ -65,6 +65,8 @@ fokus auf recall statt precision, besser fehlalarm als jmd nicht zu erkennen
 
 ### 4.4 Modell-Tracking und Dokumentation (MLFlow)
 
+
+***
 
 
 # Orchestrator
