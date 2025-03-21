@@ -6,9 +6,22 @@ erklären, dass in allen ordnern init files gebraucht werden damit pytest die ri
 
 pyproject.toml erklären
 
+testst müssen immer mit test_ anfangen (die funktionen)
+
+
+merksatz für test design
+
+Unit-Tests = Bausteine einzeln prüfen
+
+Integrationstests = Zusammenspiel der Bausteine prüfen
+
 
 
 ### Unit-Tests
+
+testen kleinste, isolierte einheit mit dummy daten
+
+
 
 ### Integrationstests
 
