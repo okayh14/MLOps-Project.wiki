@@ -11,5 +11,4 @@ Willkommen im Entwickler-Wiki! Hier findest du alle wichtigen Informationen zu u
 7. [Qualitätssicherung](Qualitätssicherung)
 
 
-[Datengrundlage](Datengrundlage)
 [Modellentwicklung](Modellentwicklung)
