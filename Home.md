@@ -4,8 +4,12 @@ Willkommen im Entwickler-Wiki! Hier findest du alle wichtigen Informationen zu u
 
 1. [Use Case](Use-Case)
 2. [Systemarchitektur](Systemarchitektur)
-3. [Datengrundlage](Datengrundlage)
-4. [Modellentwicklung](Modellentwicklung)
+3. [Backend](Backend)
+4. [Frontend](Frontend)
 5. [Deployment](Deployment)
 6. [CI/CD](CI/CD)
 7. [Qualitätssicherung](Qualitätssicherung)
+
+
+[Datengrundlage](Datengrundlage)
+[Modellentwicklung](Modellentwicklung)
