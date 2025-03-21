@@ -9,6 +9,3 @@ Willkommen im Entwickler-Wiki! Hier findest du alle wichtigen Informationen zu u
 5. [Deployment](Deployment)
 6. [CI/CD](CI/CD)
 7. [Qualitätssicherung](Qualitätssicherung)
-
-
-[Modellentwicklung](Modellentwicklung)
