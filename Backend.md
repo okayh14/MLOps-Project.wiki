@@ -135,8 +135,45 @@ Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Diese
 | `POST`      | `/inference` | Führt Inferenz über lokal gespeicherte Modelle aus. | `features`: Liste von Merkmalen als JSON-Objekte | `{ "final_results": [...], "mean_proba": float }` |
 | `GET`       | `/check`     | Prüft, ob lokal serialisierte Modelle vorhanden sind. | – | `{ "message": "Models available." }` oder `{ "message": "No models available." }` |
 
+## Modelltraining
 
-## 4.1 Auswahl und Training der Modelle (sayyam)
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant M as main()
+    participant SE as setup_experiment()
+    participant DP as DataProcessing
+    participant CM as configure_models()
+    participant TE as train_and_evaluate()
+    participant PT as process_task()
+    participant ML as MLflow
+
+    U->>M: Call main(json_data)
+    M->>SE: setup_experiment()
+    SE->>ML: mlflow.set_experiment(experiment_name)
+    ML-->>SE: Confirm experiment set
+    SE-->>M: Return experiment_name
+
+    M->>DP: Process JSON data (Drop PatientID, split X & y, extract cat_cols)
+    DP-->>M: Return X, y, cat_cols
+
+    M->>CM: configure_models(cat_cols)
+    CM-->>M: Return configuration options
+
+    M->>TE: train_and_evaluate(X, y, options, experiment_name)
+    TE->>PT: For each task (encoder, scaler, feature selector, model parameters) [Parallel execution]
+    PT->>ML: Start run (mlflow.start_run)
+    PT->>PT: Build pipeline (Encoder, Scaler, Feature Selection, Classifier)
+    PT->>ML: Log parameters (mlflow.log_param)
+    PT->>PT: Perform cross-validation (cross_validate)
+    PT->>ML: Log metrics and model (mlflow.log_metrics, mlflow.sklearn.log_model)
+    PT->>ML: End run (mlflow.end_run)
+    PT-->>TE: Return task result
+    TE-->>M: Aggregate results (DataFrame)
+    M->>U: Return final experiment results (experiment_name, total_runs, results_df)
+```
+
+### 4.1 Auswahl und Training der Modelle (sayyam)
 Der folgende Abschnitt behandelt die Auswahl und Konfiguration verschiedener Modellpipelines. Der nachstehende beschriebende Code ist in [./backend/model_service/model_training.py](../backend/model_service/model_training.py) zu finden.
 
 >First Draft, bitte ergänzen mit Gedankenvorgängen während des Programmierens:
@@ -149,7 +186,7 @@ Die Trainingslogik ist in der Funktion `train_and_evaluate` implementiert. Dort 
 
 Dieser strukturierte Ansatz ermöglicht eine umfassende, reproduzierbare Bewertung verschiedener Modellkonfigurationen und unterstützt die datenbasierte Auswahl geeigneter Modelle für den Produktiveinsatz.
 
-## 4.2 Modellbewertung und Evaluierung (sayyam) 
+### 4.2 Modellbewertung und Evaluierung (sayyam) 
 
  Der folgende Abschnitt behandelt die Bewertung und Evaluierung verschiedener Modellpipelines. Der nachstehende beschriebende Code ist in [./backend/model_service/model_training.py](../backend/model_service/model_training.py) zu finden.
 
