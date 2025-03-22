@@ -59,7 +59,9 @@ sequenceDiagram
 
 # Data Service
 
-### 3.1 Beschreibung des Datensatzes (okan)
+## API-Endpoints
+
+## 3.1 Beschreibung des Datensatzes (okan)
 
 Der im Projekt verwendete Datensatz stellt eine umfassende Sammlung gesundheitsbezogener, demografischer und verhaltensspezifischer Informationen von Patienten dar. Mithilfe dieses Datensatzes sollen potenzielle Risikofaktoren für Herzinfarkte identifiziert und als Grundlage für prädiktive Modelle im Rahmen unserer Anwendung verwendet werden.
 
@@ -71,7 +73,7 @@ Verhaltensbezogene Variablen wie die Häufigkeit sportlicher Aktivität (Physica
 
 Darüber hinaus enthält der Datensatz sozioökonomische Merkmale wie das Einkommen (Income) sowie geographische Informationen in Form des Herkunftslandes (Country), des Kontinents (Continent) und der geographischen Hemisphäre (Hemisphere). Diese Informationen können dabei helfen, regionale oder kulturelle Unterschiede im Zusammenhang mit dem Herzinfarktrisiko zu analysieren.
 
-### 3.2 Datenvorverarbeitung und -bereinigung (okan)
+## 3.2 Datenvorverarbeitung und -bereinigung (okan)
 
 ! datenvorverarbeitungsschritte siehe backend/data_service/data_preparation.py
 - erwähnen dass das in der file zu finden ist
@@ -81,7 +83,7 @@ Darüber hinaus enthält der Datensatz sozioökonomische Merkmale wie das Einkom
 - patient id entfernen
 - ergebnis spalte entfernen (wichtig: optional -> für training da lassen, für inference später entfernen!)
 
-### 3.3 Exploration (michelle)
+## 3.3 Exploration (michelle)
 
 ! data exploration skript siehe backend/data_service/data_exploration.ipynb
 
@@ -126,16 +128,18 @@ Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnh
 
 # Model Service
 
-### 4.1 Auswahl und Training der Modelle (sayyam)
+## API-Endpoints
 
-### 4.2 Modellbewertung und Evaluierung (sayyam)
+## 4.1 Auswahl und Training der Modelle (sayyam)
+
+## 4.2 Modellbewertung und Evaluierung (sayyam)
 
 - precision, rec, roc
 - fokus auf recall statt precision, besser fehlalarm als jmd nicht zu erkennen
 
-### 4.3 Hypterparameteroptimierung (sayyam)
+## 4.3 Hypterparameteroptimierung (sayyam)
 
-### 4.4 Modell-Tracking und Dokumentation (MLFlow) (sayyam)
+## 4.4 Modell-Tracking und Dokumentation (MLFlow) (sayyam)
 
 - screens von der mlflow ui hinzufügen
 
