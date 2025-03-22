@@ -2,6 +2,59 @@ API Entwicklung mit FastAPI
 
 !struktur überlegen!
 
+# Systemsequenzen
+
+```mermaid
+sequenceDiagram
+    autonumber
+
+    participant Client
+    participant Orch as Orchestrator
+    participant DS as Data Service
+    participant MS as Model Service
+
+    %% --- Application Startup ---
+    Note over Client, MS: Application Startup
+    Orch->>MS: POST /check
+    MS-->>Orch: Response (model availability)
+    alt No models available
+        Orch->>DS: GET /data
+        DS-->>Orch: Return training data
+        Orch->>MS: POST /train
+        MS-->>Orch: Training complete
+    end
+
+    %% --- Patient Risk Assessment Flow ---
+    Note over Client, MS: Patient Risk Assessment Flow
+    Client->>Orch: POST /start_inference
+    Orch->>DS: POST /clean
+    DS-->>Orch: Return cleaned features
+    Orch->>MS: POST /inference
+    MS-->>Orch: Return predictions
+    Orch->>Orch: call function assess_heart_disease_risk
+    Orch-->>Client: Return risk assessment
+
+    %% --- Upload New Patient Data Flow ---
+    Note over Client, MS: Upload New Patient Data Flow
+    Client->>Orch: POST /upload
+    Orch->>DS: POST /patients
+    DS-->>Orch: Confirm data storage
+    Orch->>DS: GET /data
+    DS-->>Orch: Return updated dataset
+    Orch->>MS: POST /train
+    MS-->>Orch: Confirm training complete
+    Orch-->>Client: Return success
+
+    %% --- Manual Training Flow ---
+    Note over Client, MS: Manual Training Flow
+    Client->>Orch: POST /start_training
+    Orch->>DS: GET /data
+    DS-->>Orch: Return training data
+    Orch->>MS: POST /train
+    MS-->>Orch: Training complete
+    Orch-->>Client: Return training success
+``` 
+
 ***
 
 # Data Service
@@ -210,58 +263,7 @@ Basierend auf der Risikobewertung gibt es 4 mögliche Ergebnisse, die zuvor besc
 Der Prozess beginnt, wenn ein Akteur Daten hochlädt. Die Daten werden gesendet, verarbeitet und in der Datenbank abgelegt. Anschließend wird die aktualisierte Datenbank abgerufen und danach wird das Modelltraining ausgelöst. Zunächst werden die veralteten Modelle aus der Model Registry und der lokal Speicherstruktur gelöscht. Dann werden Trainingsdaten abgerufen, das Training gestartet, der Trainingsdurchgang durch MLflow gelogged, und die fünf besten Modelle werden in der Model Registry registriert.
 Diese Modelle werden lokal gespeichert, und der Daten-Upload wird als abgeschlossen markiert. Dieser gesamte Prozess ermöglicht die kontinuierliche Verbesserung der Modelle durch neue Daten und gewährleistet, dass veraltete Modelle ordnungsgemäß entfernt werden. Es wurde die Annahme getroffen, dass eine Erweiterung der Datenbank um weitere Einträge ein realistischeres Bild der Population ermöglicht. Deswegen werden alte Modelle gelöscht, da neuere Modelle die Realität besser abbilden, da sie mit mehr Daten trainieren. Gleichzeitig wird so ein Model Drift verhindert, da die Modelle stets den neuesten Stand abbilden.
 
-## Systemsequenzen
 
-```mermaid
-sequenceDiagram
-    autonumber
-
-    participant Client
-    participant Orch as Orchestrator
-    participant DS as Data Service
-    participant MS as Model Service
-
-    %% --- Application Startup ---
-    Note over Client, MS: Application Startup
-    Orch->>MS: POST /check
-    MS-->>Orch: Response (model availability)
-    alt No models available
-        Orch->>DS: GET /data
-        DS-->>Orch: Return training data
-        Orch->>MS: POST /train
-        MS-->>Orch: Training complete
-    end
-
-    %% --- Patient Risk Assessment Flow ---
-    Note over Client, MS: Patient Risk Assessment Flow
-    Client->>Orch: POST /start_inference
-    Orch->>DS: POST /clean
-    DS-->>Orch: Return cleaned features
-    Orch->>MS: POST /inference
-    MS-->>Orch: Return predictions
-    Orch->>Orch: call function assess_heart_disease_risk
-    Orch-->>Client: Return risk assessment
-
-    %% --- Upload New Patient Data Flow ---
-    Note over Client, MS: Upload New Patient Data Flow
-    Client->>Orch: POST /upload
-    Orch->>DS: POST /patients
-    DS-->>Orch: Confirm data storage
-    Orch->>DS: GET /data
-    DS-->>Orch: Return updated dataset
-    Orch->>MS: POST /train
-    MS-->>Orch: Confirm training complete
-    Orch-->>Client: Return success
-
-    %% --- Manual Training Flow ---
-    Note over Client, MS: Manual Training Flow
-    Client->>Orch: POST /start_training
-    Orch->>DS: GET /data
-    DS-->>Orch: Return training data
-    Orch->>MS: POST /train
-    MS-->>Orch: Training complete
-    Orch-->>Client: Return training success
-``` 
 
 ## Fehlerbehandlung
 
