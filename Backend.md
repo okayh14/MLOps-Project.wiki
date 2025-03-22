@@ -95,7 +95,7 @@ Darüber hinaus enthält der Datensatz sozioökonomische Merkmale wie das Einkom
 - patient id entfernen
 - ergebnis spalte entfernen (wichtig: optional -> für training da lassen, für inference später entfernen!)
 
->First Draft:
+>First Draft, bitte ergänzen mit Gedankenvorgängen während des programmierens:
 
 Die Datenvorverarbeitung und -bereinigungn umfasst Funktionen, die schrittweise eine strukturierte Bereinigung und Standardisierung von Patientendaten durchführen. Ziel ist es, die Eingangsdaten in eine Form zu bringen, die für das anschließende Modelltraining oder eine Inferenz zuverlässig weiterverarbeitet werden kann. Der gesamte Bereinigungsprozess ist in der zentralen Funktion `data_preparation` zusammengefasst, die die Teilfunktionen in einer definierten Reihenfolge ausführt.
 
@@ -137,7 +137,7 @@ Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Diese
 
 
 ## 4.1 Auswahl und Training der Modelle (sayyam)
-Der folgende Abschnitt behandelt die Auswahl, Konfiguration und Bewertung verschiedener Modellpipelines. Der nachstehende beschriebende Code ist in [./backend/model_service/model_training.py](../backend/model_service/model_training.py) zu finden.
+Der folgende Abschnitt behandelt die Auswahl und Konfiguration verschiedener Modellpipelines. Der nachstehende beschriebende Code ist in [./backend/model_service/model_training.py](../backend/model_service/model_training.py) zu finden.
 
 >First Draft, bitte ergänzen mit Gedankenvorgängen während des Programmierens:
 
@@ -150,9 +150,13 @@ Die Trainingslogik ist in der Funktion `train_and_evaluate` implementiert. Dort 
 Dieser strukturierte Ansatz ermöglicht eine umfassende, reproduzierbare Bewertung verschiedener Modellkonfigurationen und unterstützt die datenbasierte Auswahl geeigneter Modelle für den Produktiveinsatz.
 
 ## 4.2 Modellbewertung und Evaluierung (sayyam) 
- 
+
+ Der folgende Abschnitt behandelt die Bewertung und Evaluierung verschiedener Modellpipelines. Der nachstehende beschriebende Code ist in [./backend/model_service/model_training.py](../backend/model_service/model_training.py) zu finden.
+
 - precision, rec, roc
 - fokus auf recall statt precision, besser fehlalarm als jmd nicht zu erkennen
+
+>First Draft, bitte ergänzen mit Gedankenvorgängen während des programmierens:
 
 Die Bewertung der Modellpipelines erfolgt standardisiert mittels 5-facher, stratifizierter Kreuzvalidierung und ist ebenfalls in der Funktion `process_task` integriert. Für jede Modellkonfiguration werden die Metriken Genauigkeit, Präzision, Recall, F1-Score und insbesondere der F-Beta-Score mit β = 1.5, für eine stärkere Gewichtung der Sensitivität, erfasst. Letzterer wird in der zuvor erwähnten Funktion `configure_models` explizit als `make_scorer` definiert und dient als bevorzugte Kennzahl zur Bewertung des Modells im medizinischen Kontext, da er Sensitivität gegenüber Spezifität gewichtet priorisiert.
 
