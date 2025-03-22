@@ -62,6 +62,8 @@ sequenceDiagram
 
 ## API-Endpoints
 
+Der nachstehende beschriebende Code ist in [./backend/data_service/app.py](../backend/data_service/app.py) zu finden.
+
 Die nachfolgende Tabelle gibt einen Überblick über die verfügbaren API-Endpunkte des Datenservices zur Verwaltung, Bereinigung und Speicherung von Patientendaten.
 
 | **Methode** | **Pfad**     | **Beschreibung** | **Parameter** | **Antwort** |
@@ -106,39 +108,8 @@ Wenn die Spalte `blood_pressure` vorhanden ist und als Zeichenkette (`String`) v
 
 Die Funktion `data_preparation` ruft all diese Schritte in festgelegter Reihenfolge auf und gibt einen bereinigten, standardisierten `pandas.DataFrame` zurück. Durch diese modulare Struktur wird sichergestellt, dass die Datenqualität vor dem Training oder der Inferenz den erforderlichen Standards entspricht.
 
-## 3.3 Exploration (michelle)
 
-! data exploration skript siehe backend/data_service/data_exploration.ipynb
-
-- erkenntnisse hier niederschreiben
-- grafiken einfügen
-
-Hemisphere: Die Mehrheit der Daten stammt aus der nördlichen Hemisphäre (mit über 5000 Beobachtungen), während die südliche Hemisphäre nur einen Bruchteil der Daten umfasst. Dies könnte die regionale Verteilung der Stichprobe widerspiegeln.
-Smoking: Der überwiegende Teil der Beobachtungen bezieht sich auf Nichtraucher (über 7000 Beobachtungen), während Raucher eine viel kleinere Gruppe darstellen. Dies könnte auf die Prävalenz des Nichtrauchens in der befragten Population hinweisen.
-Alcohol Consumption: Auch hier zeigt sich eine starke Präferenz für Abstinenz oder geringen Alkoholkonsum, da mehr als 5000 Personen angeben, keinen Alkohol zu konsumieren, im Gegensatz zu etwa 3000 Personen, die Alkohol konsumieren.
-Heart Attack Risk: Eine klare Mehrheit der Studienteilnehmer zeigt kein Risiko für einen Herzinfarkt, wobei nur eine kleine Anzahl eine erhöhte Gefahr aufweist. Dies könnte auf eine gesunde Mehrheit der untersuchten Population hindeuten.
-Medication Use: Auch bei der Einnahme von Medikamenten überwiegen die Teilnehmer, die keine Medikamente einnehmen, jedoch gibt es eine nennenswerte Anzahl von Personen, die regelmäßig Medikamente einnehmen. Dies könnte auf chronische Erkrankungen oder Präventionsmaßnahmen hinweisen.
-Obesity: Die Verteilung der Daten bezüglich Adipositas zeigt eine relativ ausgeglichene Zahl von Personen, die als fettleibig gelten, im Vergleich zu denen, die dies nicht tun. Es scheint, als ob das Thema Gewichtsmanagement ein relevantes Thema für die befragte Gruppe darstellt.
-Previous Heart Problems: Eine weitere interessante Erkenntnis zeigt sich in den Daten zu früheren Herzproblemen. Hier gibt es eine fast gleiche Verteilung zwischen denjenigen, die keine Herzprobleme in der Vergangenheit hatten, und denen, die diese Erfahrung gemacht haben.
-Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnheiten (weniger Rauchen, moderater Alkoholkonsum) und einen hohen Anteil an Menschen ohne akute gesundheitliche Risiken oder Vorerkrankungen. Das Verhältnis von geografischer Herkunft und Gesundheitsfaktoren könnte tiefere Einsichten in global spezifische Trends und Gesundheitsunterschiede ermöglichen.
-
-![Hemisphere_countplot](https://github.com/user-attachments/assets/60b2984f-d672-44b3-9714-09899cc58247)
-![Continent_countplot](https://github.com/user-attachments/assets/d76ef35c-45ae-4977-9eb0-d2244accc1d6)
-![Country_countplot](https://github.com/user-attachments/assets/963bc1c0-3f2b-4b77-8a3e-09bf1ca63bf3)
-8-5e01e20bb567)
-![Age_plot](https://github.com/user-attachments/assets/0bed7d8b-0bf0-472f-81dd-cf1601384cd4)
-
-![Physical Activity Days Per Week_plot](https://github.com/user-attachments/assets/2e279361-d58f-4dfa-bdda-5b39fca689b4)
-![Sex_countplot](https://github.com/user-attachments/assets/1527a258-2aa1-4bc4-bf09-0b2ac26a8b5c)
-
-![Smoking_countplot](https://github.com/user-attachments/assets/89ad4a52-a602-41e5-a698-d8b21f2c8cee)
-![Alcohol Consumption_countplot](https://github.com/user-attachments/assets/fd0d8818-d8e1-4447-9703-f38c83b3f258)
-
-![Diabetes_countplot](https://github.com/user-attachments/assets/dff36df7-d328-46fd-a261-03fedd2a47bd)
-![Heart Attack Risk_countplot](https://github.com/user-attachments/assets/718ed00c-01c5-4005-9fdd-2c96fd1857bc)
-
-
-### 3.4 Feature Engineering (michelle / sayyam)
+### 3.4 Feature Engineering (michelle / sayyam) Susanne sagt: das ist obsolet, da Susanne das in der oben stehenden Modulbeschreibung genannt hat. Ansonsten kann dieser Part von oben nach unten geschoben haben, wenn das lieber aufgetrennt werden soll.
 
 ! siehe backend/data_service/data_preparation.py
 - blood_pressure aufgeteilt in systolic_blood_pressure und diastolic_blood_pressure
@@ -152,7 +123,11 @@ Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnh
 # Model Service
 
 ## API-Endpoints
+
+Der nachstehende beschriebende Code ist in [./backend/model_service/app.py](../backend/model_service/app.py) zu finden.
+
 Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Dieser ist für das Training, die Inferenz und die Verwaltung der lokal gespeicherten Machine-Learning-Modelle zuständig.
+
 
 | **Methode** | **Pfad**     | **Beschreibung** | **Parameter** | **Antwort** |
 |-------------|--------------|------------------|---------------|-------------|
@@ -175,6 +150,9 @@ Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Diese
 
 ### Verwaltung der Model Registry
 
+Der nachstehende beschriebende Code ist in [./backend/model_training/model_registry.py](../backend/model_training/model_registry.py) zu finden.
+
+Der folgende Abschnitt stellt die zentrale Schnittstelle für die Verwaltung, Aktualisierung und Bereinigung von Modellen im Rahmen des Trainingsprozesses vor.
 
 Das Modul zur Verwaltung der Model Registry enthält drei asynchrone Funktionen, die zentrale Aufgaben rund um die Verwaltung von Machine-Learning-Modellen übernehmen. Dabei wird MLflow als Modell-Registry genutzt, während joblib zur lokalen Serialisierung von Modellen verwendet wird. Die Aufgaben umfassen das Registrieren der besten Modelle, das Serialisieren und Speichern der registrierten Modelle sowie das Bereinigen der Registry und optional eines lokalen Verzeichnisses.
 
@@ -185,6 +163,10 @@ Mit der Funktion `serialize_and_compress_models` werden alle registrierten Model
 Die Funktion `clean_model_registry_and_folder` ermöglicht es, die komplette Model Registry inklusive aller Versionen und Modelle zu bereinigen. Vor dem Löschen werden Modelle in den Stages „Production“ oder „Staging“ zunächst archiviert, bevor sie endgültig entfernt werden. Zusätzlich kann ein lokales Verzeichnis übergeben werden, dessen Inhalt (Dateien und Ordner) rekursiv gelöscht wird. Damit wird sichergestellt, dass vor einem neuen Trainingslauf sowohl die Modellversionen in der Registry als auch eventuell vorhandene alte Modelldateien vollständig entfernt werden. Die Funktion gibt als Rückgabe die Anzahl der gelöschten Modelle sowie der entfernten Dateien zurück. Diese Funktion wird vor jedem Training aufgerufen, sodass in der Model Registry und in dem lokalen Verzeichnis nur aktuelle Modelle liegen, die mit den neuesten Daten trainiert wurden.
 
 ## 4.5 Inferenz
+
+Der nachstehende beschriebende Code ist in [./backend/model_training/model_registry.py](../backend/model_training/inference.py) zu finden.
+
+Diese Abschnitt beschreibt die modellübergreifende Inferenz auf Basis strukturierter Patientendaten und liefert aggregierte Risikovorhersagen zur weiteren Bewertung.
 
 Die Funktion `prepare_and_predict` dient der Durchführung von Inferenzprozessen auf Grundlage zuvor trainierter und lokal gespeicherter Modelle. Als Eingabe erhält sie eine Liste von Patientendaten im Dictionary-Format sowie den Pfad zu einem Verzeichnis, in dem die serialisierten Modelle abgelegt sind. Die Patientendaten werden zunächst in einen `pandas.DataFrame` umgewandelt, um eine einheitliche Verarbeitung zu ermöglichen.
 
@@ -198,10 +180,12 @@ Die Vorhersageergebnisse jedes Modells werden in einem separaten DataFrame gespe
 
 # Orchestrator (susanne)
 
-Diese abschnittbeschreibt die Aufgaben und Schnittstellen des Orchestrators, der als zentrale Koordinationskomponente zwischen Daten-, Modell- und Benutzerinteraktionen fungiert.
+Diese Abschnitt beschreibt die Aufgaben und Schnittstellen des Orchestrators, der als zentrale Koordinationskomponente zwischen Daten-, Modell- und Benutzerinteraktionen fungiert.
 
 ## Endpunkte
 Die folgende Übersicht beschreibt die verfügbaren REST-API-Endpunkte des Systems zur Verwaltung von Patientendaten sowie zum Training und zur Inferenz von Machine-Learning-Modellen.
+
+Der nachstehende beschriebende Code ist in [./backend/orchestrator/app.py](../backend/orchestrator/app.py) zu finden.
 
 ### Datenverwaltung
 
