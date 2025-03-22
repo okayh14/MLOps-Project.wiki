@@ -1,4 +1,6 @@
 ## 2.1 Architekturskizze (susanne)
+
+Die folgende Grafik zeigt ein Komponentendiagramm, welches die Architektur dieses Systems abbildet.
 ![image](https://github.com/user-attachments/assets/b0a4652f-a47c-41d5-a965-9c4215619535)
 
 ## 2.2 Hauptbestandteile des Systems (susanne)
