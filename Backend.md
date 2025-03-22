@@ -64,11 +64,11 @@ sequenceDiagram
 
 Die nachfolgende Tabelle gibt einen Überblick über die verfügbaren API-Endpunkte des Datenservices zur Verwaltung, Bereinigung und Speicherung von Patientendaten.
 
-| **Methode** | **Pfad**     | **Beschreibung** |
-|------------|--------------|------------------|
-| `GET`      | `/data`      | Ruft alle vorhandenen Patientendaten aus der Datenbank ab, bereitet sie auf und gibt sie als JSON zurück. |
-| `POST`     | `/clean`     | Bereinigt und transformiert einen einzelnen Patientendatensatz für Inferenz oder Training. <br>**Parameter:** Patientendaten im JSON-Format <br>**Antwort:** Liste mit bereinigten Patientendaten |
-| `POST`     | `/patients`  | Fügt einen neuen Patientendatensatz in die Datenbank ein. <br>**Parameter:** Vollständige Patientendaten im JSON-Format <br>**Antwort:** Der gespeicherte Patienteneintrag (inkl. ID) |
+| **Methode** | **Pfad**     | **Beschreibung** | **Parameter** | **Antwort** |
+|-------------|--------------|------------------|---------------|-------------|
+| `GET`       | `/data`      | Ruft alle vorhandenen Patientendaten aus der Datenbank ab und bereitet sie auf. | – | JSON-Liste aller Patientendaten |
+| `POST`      | `/clean`     | Bereinigt und transformiert einen einzelnen Patientendatensatz. | JSON-Objekt eines Patienten | Liste bereinigter Patientendaten |
+| `POST`      | `/patients`  | Fügt einen neuen Patientendatensatz in die Datenbank ein. | JSON-Objekt eines Patienten | Gespeicherter Patienteneintrag (inkl. ID) |
 
 
 ## 3.1 Beschreibung des Datensatzes (okan)
@@ -92,6 +92,19 @@ Darüber hinaus enthält der Datensatz sozioökonomische Merkmale wie das Einkom
 - spalten namen standardisieren lower case und _
 - patient id entfernen
 - ergebnis spalte entfernen (wichtig: optional -> für training da lassen, für inference später entfernen!)
+
+First Draft:
+
+Die Datenvorverarbeitung und -bereinigungn umfasst Funktionen, die schrittweise eine strukturierte Bereinigung und Standardisierung von Patientendaten durchführen. Ziel ist es, die Eingangsdaten in eine Form zu bringen, die für das anschließende Modelltraining oder eine Inferenz zuverlässig weiterverarbeitet werden kann. Der gesamte Bereinigungsprozess ist in der zentralen Funktion `data_preparation` zusammengefasst, die die Teilfunktionen in einer definierten Reihenfolge ausführt.
+
+Zunächst werden mit der Funktion `remove_null_values` alle Zeilen entfernt, die einen oder mehrere fehlende Werte enthalten. Dies gewährleistet, dass nur vollständige Datensätze in den weiteren Verarbeitungsschritten berücksichtigt werden. Anschließend prüft `remove_duplicates`, ob doppelte Einträge vorhanden sind, und entfernt diese aus dem DataFrame, um eine verzerrte Modellbildung durch redundante Daten zu vermeiden.
+
+Die Funktion `standardize_column_names` sorgt dafür, dass alle Spaltennamen vereinheitlicht werden. Hierzu werden sie in Kleinbuchstaben konvertiert und Leerzeichen durch Unterstriche ersetzt. Diese Standardisierung erhöht die Robustheit im späteren Zugriff auf Spalten und erleichtert die Weiterverarbeitung.
+Die Funktion `remove_patient_id` entfernt die Spalte mit Patienten-IDs, sofern sie vorhanden ist. Da es sich hierbei um einen eindeutigen Identifikator handelt, der für die Modellbildung keine inhaltliche Relevanz besitzt, wird er konsequent ausgeschlossen. Die Funktion arbeitet fehlertolerant und ignoriert die Operation, wenn die Spalte nicht existiert.
+
+Wenn die Spalte `blood_pressure` vorhanden ist und als Zeichenkette (`String`) vorliegt, wird sie von `split_blood_pressure` in zwei separate numerische Werte aufgeteilt. Die Trennung erfolgt anhand des in medizinischen Kontexten üblichen „/“-Trennzeichens. Die beide neuen Spalten `systolic_blood_pressure` und `diastolic_blood_pressure` werden anschließend als numerische Werte gespeichert. Die ursprüngliche `blood_pressure`-Spalte wird aus Konsistenzgründen entfernt.
+
+Die Funktion `data_preparation` ruft all diese Schritte in festgelegter Reihenfolge auf und gibt einen bereinigten, standardisierten `pandas.DataFrame` zurück. Durch diese modulare Struktur wird sichergestellt, dass die Datenqualität vor dem Training oder der Inferenz den erforderlichen Standards entspricht.
 
 ## 3.3 Exploration (michelle)
 
@@ -141,11 +154,12 @@ Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnh
 ## API-Endpoints
 Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Dieser ist für das Training, die Inferenz und die Verwaltung der lokal gespeicherten Machine-Learning-Modelle zuständig.
 
-| **Methode** | **Pfad**      | **Beschreibung** |
-|-------------|---------------|------------------|
-| `POST`      | `/train`      | Startet den Trainingsprozess auf Basis der übergebenen Trainingsdaten. Vor dem Training werden die Registry und lokale Modellverzeichnisse bereinigt. <br>**Parameter:** `training_data` – Liste von Dictionaries mit Trainingsdaten <br>**Antwort:** `{ "message": "Training started successfully." }` |
-| `POST`      | `/inference`  | Führt eine Inferenz über bereits trainierte Modelle durch. Wenn keine Modelle vorhanden sind, wird ein Fehler zurückgegeben. <br>**Parameter:** `features` – Liste von Patientenmerkmalen als Dictionary <br>**Antwort:** `{ "final_results": [...], "mean_proba": float }` |
-| `GET`       | `/check`      | Prüft, ob lokal serialisierte Modelle vorhanden sind. Falls nicht, wird der Speicherort initialisiert und ggf. mit Modellen gefüllt. <br>**Antwort:** `{ "message": "Models available." }` oder `{ "message": "No models available."
+| **Methode** | **Pfad**     | **Beschreibung** | **Parameter** | **Antwort** |
+|-------------|--------------|------------------|---------------|-------------|
+| `POST`      | `/train`     | Startet den Trainingsprozess und registriert die besten Modelle. | `training_data`: Liste von Patientendatensätzen (JSON) | `{ "message": "Training started successfully." }` |
+| `POST`      | `/inference` | Führt Inferenz über lokal gespeicherte Modelle aus. | `features`: Liste von Merkmalen als JSON-Objekte | `{ "final_results": [...], "mean_proba": float }` |
+| `GET`       | `/check`     | Prüft, ob lokal serialisierte Modelle vorhanden sind. | – | `{ "message": "Models available." }` oder `{ "message": "No models available." }` |
+
 
 ## 4.1 Auswahl und Training der Modelle (sayyam)
 
@@ -190,21 +204,23 @@ Diese abschnittbeschreibt die Aufgaben und Schnittstellen des Orchestrators, der
 Die folgende Übersicht beschreibt die verfügbaren REST-API-Endpunkte des Systems zur Verwaltung von Patientendaten sowie zum Training und zur Inferenz von Machine-Learning-Modellen.
 
 ### Datenverwaltung
-| **Methode** | **Pfad**   | **Beschreibung** |
-|------------|------------|------------------|
-| `GET` | `/data` | Ruft alle verfügbaren Patientendaten vom Datendienst ab. <br>**Antwort:** Patientendaten im JSON-Format |
-| `POST` | `/clean` | Bereinigt rohe Patientendaten, um sie für das Modelltraining oder die Inferenz vorzubereiten. <br>**Parameter:** `data` – Rohes Patientendaten-Dictionary <br>**Antwort:** Bereinigte Patientendaten im JSON-Format |
-| `POST` | `/upload` | Lädt neue Patientendaten hoch und initiiert optional ein erneutes Training der Modelle. <br>**Parameter:** `data` – Neue Patientendaten im JSON-Format <br>**Antwort:** <br>`{ "success": true, "upload_status": 200, "training_status": 200 }` |
+
+| **Methode** | **Pfad**   | **Beschreibung** | **Parameter** | **Antwort** |
+|------------|------------|------------------|---------------|-------------|
+| `GET`      | `/data`    | Ruft alle verfügbaren Patientendaten vom Datendienst ab. | – | JSON-Liste aller Patientendaten |
+| `POST`     | `/clean`   | Bereinigt Patientendaten für Training oder Inferenz. | `data`: Patientendaten im JSON-Format | Liste bereinigter Patientendaten |
+| `POST`     | `/upload`  | Lädt neue Patientendaten hoch und triggert optional ein Training. | `data`: Patientendaten im JSON-Format | `{ "success": true, "upload_status": 200, "training_status": 200 }` |
+
 
 
 ### Modelltraining und Inferenz
 
-| **Methode** | **Pfad** | **Beschreibung** |
-|------------|----------|------------------|
-| `POST` | `/call_training` | Sendet Trainingsdaten an den Modelldienst, um die Modelle zu trainieren. <br>**Parameter:** `train_data` – Trainingsdaten im JSON-Format <br>**Antwort:** <br>`{ "success": true, "status_code": 200 }` |
-| `POST` | `/call_inference` | Sendet Patientenmerkmale an den Modelldienst für Vorhersagen und formatiert die Ergebnisse in einen lesbaren Text. <br>**Parameter:** `features` – Liste von Patientenmerkmalen als Dictionary <br>**Antwort:** <br>`{ "result_text": "String", "final_results": [], "mean_proba": float }` |
-| `POST` | `/start_training` | Wrapper-Endpunkt, der aktuelle Daten abruft und das Training initiiert. <br>**Antwort:** <br>`{ "message": "Training was successful." }` |
-| `POST` | `/start_inference` | Wrapper-Endpunkt, der die Patientenmerkmale bereinigt und die Inferenz durchführt. <br>**Parameter:** `features` – Liste von Patientenmerkmalen als Dictionary <br>**Antwort:** Identisch mit `/call_inference` |
+| **Methode** | **Pfad**            | **Beschreibung** | **Parameter** | **Antwort** |
+|-------------|---------------------|------------------|---------------|-------------|
+| `POST`      | `/call_training`    | Sendet Trainingsdaten an den Modelldienst. | `train_data`: Liste von Patientendatensätzen (JSON) | `{ "success": true, "status_code": 200 }` |
+| `POST`      | `/call_inference`   | Führt Inferenz durch und bereitet die Antwort textuell auf. | `features`: Liste von Patientenmerkmalen als Dictionary | `{ "result_text": "...", "final_results": [...], "mean_proba": 0.87 }` |
+| `POST`      | `/start_training`   | Holt aktuelle Daten und startet das Training. | – | `{ "message": "Training was successful." }` |
+| `POST`      | `/start_inference`  | Bereinigt Merkmale und ruft anschließend die Inferenz auf. | `features`: Liste von Patientenmerkmalen als Dictionary | Identisch mit `/call_inference` |
 
 ## Risikobewertungslogik
 
