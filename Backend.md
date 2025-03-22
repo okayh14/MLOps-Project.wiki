@@ -208,6 +208,8 @@ Der nachstehende beschriebende Code ist in [./backend/orchestrator/app.py](../ba
 
 ## Risikobewertungslogik
 
+Dieser Abschnitt beschreibt die Bewertung der aggregierten Risikovorhersagen aus der Inferenz.
+
 Die Funktion `assess_heart_disease_risk` interpretiert die Ergebnisse mehrerer Modelle und liefert eine klinisch relevante Bewertung des Herzerkrankungsrisikos basierend auf:
 
 - Der Anzahl der Modelle, die ein Risiko vorhersagen
@@ -221,6 +223,8 @@ Die Bewertung fällt in eine von vier Kategorien:
 4. Geteilte Meinung (weniger als die Hälfte der Modelle zeigt ein Risiko an)
 
 ## Prozessübersicht
+
+Der folgende Abschnitt bildet die Prozesse ab, die durch den Orchestrator moderiert werden.
 
 ### Startup-Prozess
 ![image](https://github.com/user-attachments/assets/67d8a95a-d554-4893-8ba7-09e184edd522)
