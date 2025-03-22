@@ -90,4 +90,129 @@ Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnh
 
 # Orchestrator (susanne)
 
+## Endpunkte
+
+### Datenverwaltung
+
+#### `GET /data`
+Ruft alle verfügbaren Patientendaten vom Datendienst ab.
+
+**Antwort:**
+- Patientendaten im JSON-Format
+
+#### `POST /clean`
+Bereinigt rohe Patientendaten, um sie für das Modelltraining oder die Inferenz vorzubereiten.
+
+**Anfrageparameter:**
+- `data`: Rohes Patientendaten-Dictionary
+
+**Antwort:**
+- Bereinigte Patientendaten im JSON-Format
+
+#### `POST /upload`
+Lädt neue Patientendaten hoch und initiiert optional ein erneutes Training der Modelle.
+
+**Anfrageparameter:**
+- `data`: Neue Patientendaten im JSON-Format
+
+**Antwort:**
+```json
+{
+    "success": true,
+    "upload_status": 200,
+    "training_status": 200
+}
+```
+
+### Modelltraining und Inferenz
+
+#### `POST /call_training`
+Sendet Trainingsdaten an den Modelldienst, um die Modelle zu trainieren.
+
+**Anfrageparameter:**
+- `train_data`: Trainingsdaten im JSON-Format
+
+**Antwort:**
+```json
+{
+    "success": true,
+    "status_code": 200
+}
+```
+
+#### `POST /call_inference`
+Sendet Patientenmerkmale an den Modelldienst für Vorhersagen und formatiert die Ergebnisse in einen lesbaren Text.
+
+**Anfrageparameter:**
+- `features`: Liste von Patientenmerkmalen als Dictionary
+
+**Antwort:**
+```json
+{
+    "result_text": "String",
+    "final_results": [], 
+    "mean_proba": float
+}
+```
+
+#### `POST /start_training`
+Wrapper-Endpunkt, der aktuelle Daten abruft und das Training initiiert.
+
+**Antwort:**
+```json
+{
+    "message": "Training was successful."
+}
+```
+
+#### `POST /start_inference`
+Wrapper-Endpunkt, der die Patientenmerkmale bereinigt und die Inferenz durchführt.
+
+**Anfrageparameter:**
+- `features`: Liste von Patientenmerkmalen als Dictionary
+
+**Antwort:**
+- Gleich wie bei `/call_inference`
+
+## Risikobewertungslogik
+
+Die Funktion `assess_heart_disease_risk` interpretiert die Ergebnisse mehrerer Modelle und liefert eine klinisch relevante Bewertung des Herzerkrankungsrisikos basierend auf:
+
+- Der Anzahl der Modelle, die ein Risiko vorhersagen
+- Dem höchsten Konfidenzwert unter den Modellen
+- Der durchschnittlichen Wahrscheinlichkeit über alle Modelle
+
+Die Bewertung fällt in eine von vier Kategorien:
+1. Kein Risiko (alle Modelle stimmen überein)
+2. Hohes Risiko (alle Modelle stimmen überein)
+3. Mehrheitsrisiko (mehr als die Hälfte der Modelle zeigt ein Risiko an)
+4. Geteilte Meinung (weniger als die Hälfte der Modelle zeigt ein Risiko an)
+
+## Prozessübersicht
+
+### Startup-Prozess
+![image](https://github.com/user-attachments/assets/67d8a95a-d554-4893-8ba7-09e184edd522)
+
+Der Prozess beginnt mit dem Orchestrator-Startup. Als erstes wird eine Überprüfung auf lokal gespeicherte Modelle durchgeführt. Wenn lokal gespeicherte Modelle gefunden werden, wird der Startup als abgeschlossen markiert und der Prozess endet.
+Falls keine lokalen Modelle gefunden werden, überprüft das System das Modell-Registry. Wenn Modelle im Registry gefunden werden, werden diese lokal gespeichert und der Startup-Prozess wird abgeschlossen. Werden jedoch keine Modelle im Registry gefunden, wird ein Modelltraining ausgelöst.
+Das Modelltraining umfasst mehrere Schritte: Trainingsdaten werden abgerufen, das Training wird gestartet, der Trainingslauf wird protokolliert, und die fünf besten Modelle werden registriert. Diese Modelle werden dann lokal gespeichert, und der Startup-Prozess wird als abgeschlossen markiert. Der gesamte Ablauf stellt sicher, dass der Orchestrator stets mit funktionsfähigen Modellen arbeiten kann.
+
+### Inferenz-Prozess
+![image](https://github.com/user-attachments/assets/8f4e32d5-f55f-41fd-90ac-f500e2575dd5)
+
+Der Inferenz-Workflow beginnt, wenn ein Akteur die Inferenz auslöst. Zunächst werden Rohdaten übergeben, die dann bereinigt werden. Mit den bereinigten Daten wird die Inferenz gestartet.
+Der Prozess lädt anschließend die Modelle und Feature-Namen, gleicht die Feature-Namen mit den Modellen ab und berechnet die Wahrscheinlichkeiten. Diese Wahrscheinlichkeiten werden zurückgegeben und dann erfolgt eine Risikobewertung.
+Basierend auf der Risikobewertung gibt es 4 mögliche Ergebnisse, die zuvor beschrieben worden sind. Jeder dieser Pfade führt zum Ende des Inferenz-Prozesses. 
+
+### Daten-Upload und Retraining
+![image](https://github.com/user-attachments/assets/8896deee-51ab-4433-b6be-567498459b61)
+
+Der Prozess beginnt, wenn ein Akteur Daten hochlädt. Die Daten werden gesendet, verarbeitet und in der Datenbank abgelegt. Anschließend wird die aktualisierte Datenbank abgerufen und danach wird das Modelltraining ausgelöst. Zunächst werden die veralteten Modelle aus der Model Registry und der lokal Speicherstruktur gelöscht. Dann werden Trainingsdaten abgerufen, das Training gestartet, der Trainingsdurchgang durch MLflow gelogged, und die fünf besten Modelle werden in der Model Registry registriert.
+Diese Modelle werden lokal gespeichert, und der Daten-Upload wird als abgeschlossen markiert. Dieser gesamte Prozess ermöglicht die kontinuierliche Verbesserung der Modelle durch neue Daten und gewährleistet, dass veraltete Modelle ordnungsgemäß entfernt werden. Es wurde die Annahme getroffen, dass eine Erweiterung der Datenbank um weitere Einträge ein realistischeres Bild der Population ermöglicht. Deswegen werden alte Modelle gelöscht, da neuere Modelle die Realität besser abbilden, da sie mit mehr Daten trainieren. Gleichzeitig wird so ein Model Drift verhindert, da die Modelle stets den neuesten Stand abbilden.
+
+## Fehlerbehandlung
+
+Die Anwendung implementiert umfassende Fehlerprotokollierung und HTTP-Ausnahmebehandlung, um robuste Operationen zu gewährleisten. Fehler werden protokolliert und mit entsprechenden HTTP-Statuscodes an den Client zurückgegeben.
+
+
 ! siehe backend/Orchestrator/orchestrator.py
