@@ -18,7 +18,6 @@ Die Web-Anwendung dient als Benutzeroberfläche. Sie sendet Features an den Orch
 - black (code formatter)
 - flake8 (linter)
 - ... ? 
-## 🧰 Technologie-Stack – Begründete Auswahl der Komponenten
 
 | **Komponente**              | **Technologie**             | **Begründung für die Auswahl** |
 |-----------------------------|------------------------------|--------------------------------|
