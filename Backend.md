@@ -137,6 +137,10 @@ Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Diese
 
 ## Modelltraining
 
+Der nachstehende beschriebende Code ist in [./backend/model_service/model_training.py](../backend/model_service/model_training.py) zu finden.
+
+Das folgende Sequenzdiagramm veranschaulicht die zentralen Abläufe und Interaktionen zwischen den beteiligten Funktionen während eines Trainingsdurchgangs.
+
 ```mermaid
 sequenceDiagram
     participant U as User
@@ -174,7 +178,7 @@ sequenceDiagram
 ```
 
 ### 4.1 Auswahl und Training der Modelle (sayyam)
-Der folgende Abschnitt behandelt die Auswahl und Konfiguration verschiedener Modellpipelines. Der nachstehende beschriebende Code ist in [./backend/model_service/model_training.py](../backend/model_service/model_training.py) zu finden.
+Der folgende Abschnitt behandelt die Auswahl und Konfiguration verschiedener Modellpipelines.
 
 >First Draft, bitte ergänzen mit Gedankenvorgängen während des Programmierens:
 
@@ -188,7 +192,7 @@ Dieser strukturierte Ansatz ermöglicht eine umfassende, reproduzierbare Bewertu
 
 ### 4.2 Modellbewertung und Evaluierung (sayyam) 
 
- Der folgende Abschnitt behandelt die Bewertung und Evaluierung verschiedener Modellpipelines. Der nachstehende beschriebende Code ist in [./backend/model_service/model_training.py](../backend/model_service/model_training.py) zu finden.
+ Der folgende Abschnitt behandelt die Bewertung und Evaluierung verschiedener Modellpipelines. 
 
 - precision, rec, roc
 - fokus auf recall statt precision, besser fehlalarm als jmd nicht zu erkennen
