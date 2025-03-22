@@ -62,7 +62,7 @@ sequenceDiagram
 
 ## API-Endpoints
 
-> Die nachfolgende Tabelle gibt einen Überblick über die verfügbaren API-Endpunkte des Datenservices zur Verwaltung, Bereinigung und Speicherung von Patientendaten.
+Die nachfolgende Tabelle gibt einen Überblick über die verfügbaren API-Endpunkte des Datenservices zur Verwaltung, Bereinigung und Speicherung von Patientendaten.
 
 | **Methode** | **Pfad**     | **Beschreibung** |
 |------------|--------------|------------------|
@@ -139,7 +139,7 @@ Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnh
 # Model Service
 
 ## API-Endpoints
-> Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Dieser ist für das Training, die Inferenz und die Verwaltung der lokal gespeicherten Machine-Learning-Modelle zuständig.
+Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Dieser ist für das Training, die Inferenz und die Verwaltung der lokal gespeicherten Machine-Learning-Modelle zuständig.
 
 | **Methode** | **Pfad**      | **Beschreibung** |
 |-------------|---------------|------------------|
@@ -158,9 +158,9 @@ Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnh
 
 ## 4.4 Modell-Tracking und Dokumentation (MLFlow) (sayyam)
 
-- screens von der mlflow ui hinzufügen
 
 ### Verwaltung der Model Registry
+
 
 Das Modul zur Verwaltung der Model Registry enthält drei asynchrone Funktionen, die zentrale Aufgaben rund um die Verwaltung von Machine-Learning-Modellen übernehmen. Dabei wird MLflow als Modell-Registry genutzt, während joblib zur lokalen Serialisierung von Modellen verwendet wird. Die Aufgaben umfassen das Registrieren der besten Modelle, das Serialisieren und Speichern der registrierten Modelle sowie das Bereinigen der Registry und optional eines lokalen Verzeichnisses.
 
@@ -184,7 +184,7 @@ Die Vorhersageergebnisse jedes Modells werden in einem separaten DataFrame gespe
 
 # Orchestrator (susanne)
 
->Diese abschnittbeschreibt die Aufgaben und Schnittstellen des Orchestrators, der als zentrale Koordinationskomponente zwischen Daten-, Modell- und Benutzerinteraktionen fungiert.
+Diese abschnittbeschreibt die Aufgaben und Schnittstellen des Orchestrators, der als zentrale Koordinationskomponente zwischen Daten-, Modell- und Benutzerinteraktionen fungiert.
 
 ## Endpunkte
 Die folgende Übersicht beschreibt die verfügbaren REST-API-Endpunkte des Systems zur Verwaltung von Patientendaten sowie zum Training und zur Inferenz von Machine-Learning-Modellen.
