@@ -3,6 +3,7 @@ API Entwicklung mit FastAPI
 !struktur überlegen!
 
 # Systemsequenzen
+Das folgende Sequenzdiagramm veranschaulicht die zentralen Abläufe und Interaktionen zwischen den beteiligten Systemkomponenten während des Systemstarts, der Inferenz, des Datenuploads und des Modelltrainings.
 
 ```mermaid
 sequenceDiagram
@@ -60,6 +61,15 @@ sequenceDiagram
 # Data Service
 
 ## API-Endpoints
+
+> Die nachfolgende Tabelle gibt einen Überblick über die verfügbaren API-Endpunkte des Datenservices zur Verwaltung, Bereinigung und Speicherung von Patientendaten.
+
+| **Methode** | **Pfad**     | **Beschreibung** |
+|------------|--------------|------------------|
+| `GET`      | `/data`      | Ruft alle vorhandenen Patientendaten aus der Datenbank ab, bereitet sie auf und gibt sie als JSON zurück. |
+| `POST`     | `/clean`     | Bereinigt und transformiert einen einzelnen Patientendatensatz für Inferenz oder Training. <br>**Parameter:** Patientendaten im JSON-Format <br>**Antwort:** Liste mit bereinigten Patientendaten |
+| `POST`     | `/patients`  | Fügt einen neuen Patientendatensatz in die Datenbank ein. <br>**Parameter:** Vollständige Patientendaten im JSON-Format <br>**Antwort:** Der gespeicherte Patienteneintrag (inkl. ID) |
+
 
 ## 3.1 Beschreibung des Datensatzes (okan)
 
@@ -147,89 +157,27 @@ Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnh
 
 # Orchestrator (susanne)
 
+>Diese abschnittbeschreibt die Aufgaben und Schnittstellen des Orchestrators, der als zentrale Koordinationskomponente zwischen Daten-, Modell- und Benutzerinteraktionen fungiert.
+
 ## Endpunkte
+Die folgende Übersicht beschreibt die verfügbaren REST-API-Endpunkte des Systems zur Verwaltung von Patientendaten sowie zum Training und zur Inferenz von Machine-Learning-Modellen.
 
 ### Datenverwaltung
+| **Methode** | **Pfad**   | **Beschreibung** |
+|------------|------------|------------------|
+| `GET` | `/data` | Ruft alle verfügbaren Patientendaten vom Datendienst ab. <br>**Antwort:** Patientendaten im JSON-Format |
+| `POST` | `/clean` | Bereinigt rohe Patientendaten, um sie für das Modelltraining oder die Inferenz vorzubereiten. <br>**Parameter:** `data` – Rohes Patientendaten-Dictionary <br>**Antwort:** Bereinigte Patientendaten im JSON-Format |
+| `POST` | `/upload` | Lädt neue Patientendaten hoch und initiiert optional ein erneutes Training der Modelle. <br>**Parameter:** `data` – Neue Patientendaten im JSON-Format <br>**Antwort:** <br>`{ "success": true, "upload_status": 200, "training_status": 200 }` |
 
-#### `GET /data`
-Ruft alle verfügbaren Patientendaten vom Datendienst ab.
-
-**Antwort:**
-- Patientendaten im JSON-Format
-
-#### `POST /clean`
-Bereinigt rohe Patientendaten, um sie für das Modelltraining oder die Inferenz vorzubereiten.
-
-**Anfrageparameter:**
-- `data`: Rohes Patientendaten-Dictionary
-
-**Antwort:**
-- Bereinigte Patientendaten im JSON-Format
-
-#### `POST /upload`
-Lädt neue Patientendaten hoch und initiiert optional ein erneutes Training der Modelle.
-
-**Anfrageparameter:**
-- `data`: Neue Patientendaten im JSON-Format
-
-**Antwort:**
-```json
-{
-    "success": true,
-    "upload_status": 200,
-    "training_status": 200
-}
-```
 
 ### Modelltraining und Inferenz
 
-#### `POST /call_training`
-Sendet Trainingsdaten an den Modelldienst, um die Modelle zu trainieren.
-
-**Anfrageparameter:**
-- `train_data`: Trainingsdaten im JSON-Format
-
-**Antwort:**
-```json
-{
-    "success": true,
-    "status_code": 200
-}
-```
-
-#### `POST /call_inference`
-Sendet Patientenmerkmale an den Modelldienst für Vorhersagen und formatiert die Ergebnisse in einen lesbaren Text.
-
-**Anfrageparameter:**
-- `features`: Liste von Patientenmerkmalen als Dictionary
-
-**Antwort:**
-```json
-{
-    "result_text": "String",
-    "final_results": [], 
-    "mean_proba": float
-}
-```
-
-#### `POST /start_training`
-Wrapper-Endpunkt, der aktuelle Daten abruft und das Training initiiert.
-
-**Antwort:**
-```json
-{
-    "message": "Training was successful."
-}
-```
-
-#### `POST /start_inference`
-Wrapper-Endpunkt, der die Patientenmerkmale bereinigt und die Inferenz durchführt.
-
-**Anfrageparameter:**
-- `features`: Liste von Patientenmerkmalen als Dictionary
-
-**Antwort:**
-- Gleich wie bei `/call_inference`
+| **Methode** | **Pfad** | **Beschreibung** |
+|------------|----------|------------------|
+| `POST` | `/call_training` | Sendet Trainingsdaten an den Modelldienst, um die Modelle zu trainieren. <br>**Parameter:** `train_data` – Trainingsdaten im JSON-Format <br>**Antwort:** <br>`{ "success": true, "status_code": 200 }` |
+| `POST` | `/call_inference` | Sendet Patientenmerkmale an den Modelldienst für Vorhersagen und formatiert die Ergebnisse in einen lesbaren Text. <br>**Parameter:** `features` – Liste von Patientenmerkmalen als Dictionary <br>**Antwort:** <br>`{ "result_text": "String", "final_results": [], "mean_proba": float }` |
+| `POST` | `/start_training` | Wrapper-Endpunkt, der aktuelle Daten abruft und das Training initiiert. <br>**Antwort:** <br>`{ "message": "Training was successful." }` |
+| `POST` | `/start_inference` | Wrapper-Endpunkt, der die Patientenmerkmale bereinigt und die Inferenz durchführt. <br>**Parameter:** `features` – Liste von Patientenmerkmalen als Dictionary <br>**Antwort:** Identisch mit `/call_inference` |
 
 ## Risikobewertungslogik
 
