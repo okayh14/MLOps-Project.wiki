@@ -95,7 +95,7 @@ Darüber hinaus enthält der Datensatz sozioökonomische Merkmale wie das Einkom
 - patient id entfernen
 - ergebnis spalte entfernen (wichtig: optional -> für training da lassen, für inference später entfernen!)
 
-First Draft:
+>First Draft:
 
 Die Datenvorverarbeitung und -bereinigungn umfasst Funktionen, die schrittweise eine strukturierte Bereinigung und Standardisierung von Patientendaten durchführen. Ziel ist es, die Eingangsdaten in eine Form zu bringen, die für das anschließende Modelltraining oder eine Inferenz zuverlässig weiterverarbeitet werden kann. Der gesamte Bereinigungsprozess ist in der zentralen Funktion `data_preparation` zusammengefasst, die die Teilfunktionen in einer definierten Reihenfolge ausführt.
 
@@ -137,11 +137,26 @@ Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Diese
 
 
 ## 4.1 Auswahl und Training der Modelle (sayyam)
+Der folgende Abschnitt behandelt die Auswahl, Konfiguration und Bewertung verschiedener Modellpipelines. Der nachstehende beschriebende Code ist in [./backend/model_service/model_training.py](../backend/model_service/model_training.py) zu finden.
 
-## 4.2 Modellbewertung und Evaluierung (sayyam)
+>First Draft, bitte ergänzen mit Gedankenvorgängen während des Programmierens:
 
+Zur systematischen Auswahl und für das Training verschiedener Modellpipelines zur Vorhersage des Herzinfarktrisikos wurden verschiedene Funktionen definiert. Die Konfiguration möglicher Modellkombinationen erfolgt in der Funktion `configure_models`, die unterschiedliche Vorverarbeitungsstrategien, Klassifikatoren und Hyperparameter definiert. Unterstützt werden unter anderem One-Hot-, Ordinal- und Label-Encoding, verschiedene Skalierungsverfahren (StandardScaler, RobustScaler) sowie wahlweise Merkmalsselektion mittels `SelectKBest`.
+
+Zur Klassifikation werden drei Modelltypen berücksichtigt: `LogisticRegression`, `RandomForestClassifier` und `XGBClassifier`, jeweils mit mehreren Hyperparameterkombinationen. Nicht zulässige Kombinationen (z. B. One-Hot-Encoding mit Skalierung) werden gezielt ausgeschlossen.
+
+Die Trainingslogik ist in der Funktion `train_and_evaluate` implementiert. Dort werden alle gültigen Modellkonfigurationen als Pipelines definiert und mithilfe von `joblib.Parallel` parallel ausgeführt. Die einzelnen Trainingsaufgaben werden von der Funktion `process_task` übernommen, welche die jeweilige Pipeline instanziiert, ausführt und vollständig dokumentiert. Die vollständige Trainingspipeline  wird über die Funktion`main` gesteuert.
+
+Dieser strukturierte Ansatz ermöglicht eine umfassende, reproduzierbare Bewertung verschiedener Modellkonfigurationen und unterstützt die datenbasierte Auswahl geeigneter Modelle für den Produktiveinsatz.
+
+## 4.2 Modellbewertung und Evaluierung (sayyam) 
+ 
 - precision, rec, roc
 - fokus auf recall statt precision, besser fehlalarm als jmd nicht zu erkennen
+
+Die Bewertung der Modellpipelines erfolgt standardisiert mittels 5-facher, stratifizierter Kreuzvalidierung und ist ebenfalls in der Funktion `process_task` integriert. Für jede Modellkonfiguration werden die Metriken Genauigkeit, Präzision, Recall, F1-Score und insbesondere der F-Beta-Score mit β = 1.5, für eine stärkere Gewichtung der Sensitivität, erfasst. Letzterer wird in der zuvor erwähnten Funktion `configure_models` explizit als `make_scorer` definiert und dient als bevorzugte Kennzahl zur Bewertung des Modells im medizinischen Kontext, da er Sensitivität gegenüber Spezifität gewichtet priorisiert.
+
+Nach dem Training werden die durchschnittlichen Metriken über alle Folds berechnet und über MLflow automatisch protokolliert. Zusätzlich wird jeweils das Modellartefakt mit dem höchsten F-Beta Score Fold gespeichert. Die Auswertung aller Läufe wird in einem konsolidierten `results_df` gesammelt, der aus `train_and_evaluate` zurückgegeben und in `main` weiterverarbeitet wird. Dieses Ergebnis dient als Grundlage für die spätere Auswahl und Registrierung der leistungsstärksten Modelle.
 
 ## 4.3 Hypterparameteroptimierung (sayyam)
 
@@ -152,7 +167,7 @@ Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Diese
 
 Der nachstehende beschriebende Code ist in [./backend/model_training/model_registry.py](../backend/model_training/model_registry.py) zu finden.
 
-Der folgende Abschnitt stellt die zentrale Schnittstelle für die Verwaltung, Aktualisierung und Bereinigung von Modellen im Rahmen des Trainingsprozesses vor.
+Der folgende Abschnitt stellt die zentrale Schnittstelle für die Verwaltung, Aktualisierung und Bereinigung der Model Registry und den loken Modellspeicher im Rahmen des Trainingsprozesses vor.
 
 Das Modul zur Verwaltung der Model Registry enthält drei asynchrone Funktionen, die zentrale Aufgaben rund um die Verwaltung von Machine-Learning-Modellen übernehmen. Dabei wird MLflow als Modell-Registry genutzt, während joblib zur lokalen Serialisierung von Modellen verwendet wird. Die Aufgaben umfassen das Registrieren der besten Modelle, das Serialisieren und Speichern der registrierten Modelle sowie das Bereinigen der Registry und optional eines lokalen Verzeichnisses.
 
@@ -182,10 +197,11 @@ Die Vorhersageergebnisse jedes Modells werden in einem separaten DataFrame gespe
 
 Diese Abschnitt beschreibt die Aufgaben und Schnittstellen des Orchestrators, der als zentrale Koordinationskomponente zwischen Daten-, Modell- und Benutzerinteraktionen fungiert.
 
+Der nachstehende beschriebende Code ist in [./backend/orchestrator/app.py](../backend/orchestrator/app.py) zu finden.
+
 ## Endpunkte
 Die folgende Übersicht beschreibt die verfügbaren REST-API-Endpunkte des Systems zur Verwaltung von Patientendaten sowie zum Training und zur Inferenz von Machine-Learning-Modellen.
 
-Der nachstehende beschriebende Code ist in [./backend/orchestrator/app.py](../backend/orchestrator/app.py) zu finden.
 
 ### Datenverwaltung
 
