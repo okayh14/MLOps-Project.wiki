@@ -139,6 +139,13 @@ Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnh
 # Model Service
 
 ## API-Endpoints
+> Die nachfolgende Tabelle beschreibt die REST-Endpunkte des Modellservices. Dieser ist für das Training, die Inferenz und die Verwaltung der lokal gespeicherten Machine-Learning-Modelle zuständig.
+
+| **Methode** | **Pfad**      | **Beschreibung** |
+|-------------|---------------|------------------|
+| `POST`      | `/train`      | Startet den Trainingsprozess auf Basis der übergebenen Trainingsdaten. Vor dem Training werden die Registry und lokale Modellverzeichnisse bereinigt. <br>**Parameter:** `training_data` – Liste von Dictionaries mit Trainingsdaten <br>**Antwort:** `{ "message": "Training started successfully." }` |
+| `POST`      | `/inference`  | Führt eine Inferenz über bereits trainierte Modelle durch. Wenn keine Modelle vorhanden sind, wird ein Fehler zurückgegeben. <br>**Parameter:** `features` – Liste von Patientenmerkmalen als Dictionary <br>**Antwort:** `{ "final_results": [...], "mean_proba": float }` |
+| `GET`       | `/check`      | Prüft, ob lokal serialisierte Modelle vorhanden sind. Falls nicht, wird der Speicherort initialisiert und ggf. mit Modellen gefüllt. <br>**Antwort:** `{ "message": "Models available." }` oder `{ "message": "No models available."
 
 ## 4.1 Auswahl und Training der Modelle (sayyam)
 
@@ -152,6 +159,26 @@ Zusammengefasst zeigen die Grafiken eine klare Tendenz zu gesunden Lebensgewohnh
 ## 4.4 Modell-Tracking und Dokumentation (MLFlow) (sayyam)
 
 - screens von der mlflow ui hinzufügen
+
+### Verwaltung der Model Registry
+
+Das Modul zur Verwaltung der Model Registry enthält drei asynchrone Funktionen, die zentrale Aufgaben rund um die Verwaltung von Machine-Learning-Modellen übernehmen. Dabei wird MLflow als Modell-Registry genutzt, während joblib zur lokalen Serialisierung von Modellen verwendet wird. Die Aufgaben umfassen das Registrieren der besten Modelle, das Serialisieren und Speichern der registrierten Modelle sowie das Bereinigen der Registry und optional eines lokalen Verzeichnisses.
+
+Die Funktion `register_top_models` nimmt einen DataFrame entgegen, der Informationen über verschiedene Trainingsläufe enthält, sowie den Namen des zugehörigen Experiments. Basierend auf dem F-Beta-Score (mit β = 1.5) werden die besten N Modelle ausgewählt (Standardwert: 5). Jedes dieser Modelle wird unter einem eindeutigen Namen in der MLflow-Registry registriert, automatisch in die Stage „Staging“ überführt und mit einer Beschreibung versehen, die wichtige Parameter und Metadaten wie Encoder, Scaler, Feature-Selection-Verfahren und Modellkonfigurationen enthält. Die Registrierung erfolgt automatisiert und robust, Fehler bei einzelnen Modellen führen nicht zum Abbruch des gesamten Prozesses.
+
+Mit der Funktion `serialize_and_compress_models` werden alle registrierten Modelle im aktuellen MLflow-Tracking-Server durchsucht. Von jedem Modell wird die jeweils neueste Version geladen und mit Hilfe von joblib als `.pkl`-Datei in einem angegebenen lokalen Verzeichnis gespeichert. Vor dem Speichern wird sichergestellt, dass das Zielverzeichnis existiert. Diese Funktion dient dazu, trainierte Modelle lokal verfügbar zu machen, beispielsweise für spätere Inferenzprozesse ohne erneute Modellregistrierung.
+
+Die Funktion `clean_model_registry_and_folder` ermöglicht es, die komplette Model Registry inklusive aller Versionen und Modelle zu bereinigen. Vor dem Löschen werden Modelle in den Stages „Production“ oder „Staging“ zunächst archiviert, bevor sie endgültig entfernt werden. Zusätzlich kann ein lokales Verzeichnis übergeben werden, dessen Inhalt (Dateien und Ordner) rekursiv gelöscht wird. Damit wird sichergestellt, dass vor einem neuen Trainingslauf sowohl die Modellversionen in der Registry als auch eventuell vorhandene alte Modelldateien vollständig entfernt werden. Die Funktion gibt als Rückgabe die Anzahl der gelöschten Modelle sowie der entfernten Dateien zurück. Diese Funktion wird vor jedem Training aufgerufen, sodass in der Model Registry und in dem lokalen Verzeichnis nur aktuelle Modelle liegen, die mit den neuesten Daten trainiert wurden.
+
+## 4.5 Inferenz
+
+Die Funktion `prepare_and_predict` dient der Durchführung von Inferenzprozessen auf Grundlage zuvor trainierter und lokal gespeicherter Modelle. Als Eingabe erhält sie eine Liste von Patientendaten im Dictionary-Format sowie den Pfad zu einem Verzeichnis, in dem die serialisierten Modelle abgelegt sind. Die Patientendaten werden zunächst in einen `pandas.DataFrame` umgewandelt, um eine einheitliche Verarbeitung zu ermöglichen.
+
+Da alle Modelle auf einer definierten Struktur trainiert wurden, wird die Spaltenreihenfolge des DataFrames explizit auf die erwarteten Trainingsmerkmale angepasst. Durch diese definierte Spaltenstruktur wird sichergestellt, dass alle Modelle mit den korrekten und kompatiblen Eingabewerten versorgt werden.
+
+Im nächsten Schritt werden alle `.pkl`-Dateien im angegebenen Verzeichnis geladen. Diese Dateien repräsentieren die zuvor trainierten und serialisierten Klassifikatoren. Für jedes Modell wird eine Wahrscheinlichkeitsvorhersage durchgeführt, wobei angenommen wird, dass sich die positive Klasse (Boolean: `heart_risk_risk`) im zweiten Index der Ausgabe von `predict_proba` befindet. Zusätzlich wird aus dem Dateinamen der Modellname extrahiert, um die Ergebnisse später zuordnen zu können.
+
+Die Vorhersageergebnisse jedes Modells werden in einem separaten DataFrame gespeichert, der die individuelle Risikowahrscheinlichkeit sowie den Namen des zugehörigen Klassifikators enthält. Abschließend werden alle Teilergebnisse zu einem einzigen DataFrame zusammengeführt und zurückgegeben. Das Resultat stellt somit eine Modell-übergreifende Übersicht über die berechneten Wahrscheinlichkeiten für das Herzinfarktrisiko dar und bildet die Grundlage für eine nachgelagerte Risikobewertung durch den Orchestrator Service.
 
 ***
 
