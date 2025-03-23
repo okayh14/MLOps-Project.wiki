@@ -1,4 +1,6 @@
-# 5.1 Containerisierung mit Docker
+# 5.1 Containerisierung mit Docker (sayyam)
+
+- bind mounts beim entwickeln genutzt, für production dann entfernt
 
 # 5.2 Hosting mit Azure
 
