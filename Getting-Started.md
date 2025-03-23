@@ -32,7 +32,7 @@ Dieses Projekt modelliert eine vollständige MLOps-Pipeline mit modularer Micros
 - **Model Training**: Training, Inferenz and Modellverwaltung
 - **Orchestrator**: Koordinierung der Services und API Management
 
-Directory Structure
+**Ordnerstruktur**
 ```
 backend/
   ├── data_service/           # Datenvorverarbeitung und -bereinigung
