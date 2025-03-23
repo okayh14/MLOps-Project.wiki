@@ -4,11 +4,11 @@ Wir empfehlen, zunächst die kapitel durch zu arbeiten um einen überblick über
 
 ## Inhaltsverzeichnis
 
-1. [Use Case](Use-Case)
-2. [Systemarchitektur](Systemarchitektur)
-3. [Backend](Backend)
-4. [Frontend](Frontend)
-5. [Deployment](Deployment)
-6. [CI/CD](CI%2FCD)
-7. [Qualitätssicherung](Qualitätssicherung)
-8. [Getting Started](Getting-Started)
+1. [Use Case](1. Use-Case)
+2. [Systemarchitektur](2. Systemarchitektur)
+3. [Backend](3. Backend)
+4. [Frontend](4. Frontend)
+5. [Deployment](5. Deployment)
+6. [CI/CD](6. CI%2FCD)
+7. [Qualitätssicherung](7. Qualitätssicherung)
+8. [Getting Started](8. Getting-Started)
