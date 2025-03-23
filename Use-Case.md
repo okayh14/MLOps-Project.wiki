@@ -1,20 +1,37 @@
 ## Projektbeschreibung & Problemstellung
 
-Herz-Kreislauf-Erkrankungen sind weltweit eine der häufigsten Todesursachen. Insbesondere Herzinfarkte treten oft plötzlich auf, obwohl viele Risikofaktoren bereits im Vorfeld identifizierbar sind. Eine frühzeitige Einschätzung des individuellen Risikos kann dazu beitragen, präventive Maßnahmen zu ergreifen und schwerwiegende gesundheitliche Folgen zu vermeiden.
+Herz-Kreislauf-Erkrankungen zählen weltweit zu den häufigsten Todesursachen. Besonders Herzinfarkte treten häufig ohne Vorwarnung auf – obwohl viele Risikofaktoren bereits im Vorfeld bekannt oder messbar sind. Eine frühzeitige Einschätzung des individuellen Risikos kann helfen, rechtzeitig präventive Maßnahmen einzuleiten und so schwerwiegende gesundheitliche Folgen zu vermeiden.
 
-Unsere Lösung bietet ein Machine-Learning-gestütztes System zur Risikoeinschätzung für Herzinfarkte an. Das System wird in einer Privatklinik als zusätzlicher Service angeboten. Patienten haben die Möglichkeit, sich freiwillig für diese Analyse zu entscheiden. Falls ein Patient zustimmt, werden seine relevanten medizinischen Daten erfasst und mithilfe unseres ML-Tools analysiert. Das Modell gibt eine Einschätzung zum Herzinfarktrisiko ab, wobei auch die Konfidenz der Vorhersage angegeben wird.
+Unsere Lösung ist ein Machine-Learning-gestütztes System zur Risikoeinschätzung von Herzinfarkten, das im Rahmen eines Pilotprojekts in Zusammenarbeit mit zehn Privatkliniken entwickelt wurde. Die Anwendung richtet sich primär an Ärztinnen und Ärzte und wird als freiwilliger Zusatzservice für Patient:innen angeboten. Sobald ein Patient zustimmt, können medizinisch relevante Daten erfasst und durch unser ML-Modell analysiert werden. Das Modell gibt eine Risikoeinschätzung inklusive Konfidenzangabe aus, um eine fundierte ärztliche Bewertung zu unterstützen. Die finale Entscheidung über Diagnose und Therapie liegt selbstverständlich weiterhin bei den behandelnden Ärzten.
 
-Die Ärzte erhalten eine transparente Einschätzung und können auf dieser Grundlage entscheiden, ob weiterführende Untersuchungen eingeleitet werden sollten. Die finale Diagnose und Therapieentscheidung bleiben jedoch immer in der Verantwortung der Ärzte.
+Wichtig ist: Das System dient ausschließlich als **Entscheidungsunterstützung** – vergleichbar mit einer zweiten Meinung – und erhebt keinen Anspruch auf eine eigenständige medizinische Diagnose.
 
-Es ist wichtig zu betonen, dass das Modell keine eigenständige Diagnose stellt. Vielmehr dient es als zusätzliche Entscheidungsunterstützung, ähnlich einer zweiten Meinung.
+## Zielsetzung & Forschungscharakter
+
+Das Projekt wird von einer Non-Profit-Organisation getragen und verfolgt keinen kommerziellen Zweck. Ziel ist es, gemeinsam mit einer definierten Gruppe von Privatärzten zu evaluieren, ob und wie ein solches Tool im medizinischen Alltag sinnvoll einsetzbar ist. Die Anwendung ist bewusst funktional und schlicht gehalten – entsprechend der Anforderungen und Wünsche der beteiligten Ärzt:innen, die in vorbereitenden Gesprächen ausdrücklich auf unnötige Komplexität und visuelle „Spielereien“ verzichten wollten.
+
+Die derzeitige Implementierung versteht sich als **experimenteller Prototyp (v0.1)**, der in einer geschlossenen Nutzergruppe erprobt wird. Auf Basis des ärztlichen Feedbacks soll das System anschließend weiterentwickelt oder als Blueprint für eine zukünftige Version genutzt werden.
+
+## Funktionsweise & Datenstrategie
+
+Das Tool erlaubt derzeit die Eingabe von Patientendaten zur Risikoprognose. Zusätzlich haben Ärzt:innen die Möglichkeit, bekannte Fälle – also Patient:innen mit bereits gesicherter Herzdiagnose – in anonymisierter Form zur Nachschärfung des Modells beizutragen. Nach jeder neuen Dateneinspeisung wird ein vollständiges Retraining der ML-Pipeline ausgelöst. Dieser Prozess kann bis zu zehn Minuten in Anspruch nehmen und ist technisch notwendig, um Modellqualität und Konsistenz zu gewährleisten.
+
+Eine gezielte Entscheidung war es, **pro Durchlauf nur einen Patientenfall aufnehmen zu können**. Diese Einschränkung ergibt sich aus mehreren Faktoren:
+
+1. **Niedrige Frequenz neuer, eindeutig diagnostizierter Fälle**: In Privatkliniken ist der Zugang begrenzt, und neue Patienten mit bekannter Herzerkrankung sind selten (laut Rückmeldung der Ärzt:innen etwa ein Fall pro Monat). Eine Massenverarbeitung wäre für diesen Use Case unnötig.
+
+2. **Vermeidung von Bias durch prognostizierte Fälle**: Patient:innen, für die eine Prognose durchgeführt wurde und die anschließend in Behandlung gehen, dürfen **nicht** nachträglich als „krank“ oder „nicht krank“ in die Trainingsdaten aufgenommen werden. Eine spätere Krankheit kann durch die Behandlung verhindert worden sein – oder der Patient hatte gar kein Risiko. Dieser Umstand führt zu einem nicht auflösbaren Bias, weshalb in Absprache mit den Ärzt:innen entschieden wurde, solche Fälle aus der Trainingsbasis auszuschließen.
+
+3. **Fokus auf Verständlichkeit und ärztliche Akzeptanz**: Die Anwendung dient auch dazu, medizinisches Personal an den Umgang mit ML-Werkzeugen heranzuführen. Eine einfache, transparente Nutzerführung war oberstes Ziel. Der Fokus liegt auf der Prognose, nicht auf der Datenverwaltung.
+
+In Summe wurde also bewusst ein minimalistischer Workflow implementiert, der die realen Anforderungen und Nutzungsszenarien der Zielgruppe widerspiegelt. Auch wenn eine Erweiterung um Funktionen wie Batch-Upload in zukünftigen Versionen denkbar ist, wurde die aktuell gewählte Architektur als praktikabel und ausreichend für den geplanten Pilotbetrieb bewertet.
 
 ## Stakeholder
 
-* **Patienten:** Können freiwillig entscheiden, ob ihre Daten analysiert werden sollen
+* **Patient:innen:** Können freiwillig entscheiden, ob ihre Daten analysiert werden sollen.
+* **Ärzt:innen:** Hauptnutzer der Anwendung, die Prognoseergebnisse zur Unterstützung ihrer Entscheidungen nutzen.
+* **Entwicklungsteam:** Verantwortlich für das Modelltraining, die Evaluation, das Deployment sowie die Pflege der ML-Pipeline.
 
-* **Ärzte:** Hauptnutzer des Tools, die das Risiko für Patienten einschätzen und weiterführende Untersuchungen anordnen
-
-* **Entwickler:** Verantwortlich für das Training, die Evaluation, das Deployment der Modelle sowie die Wartung und Automatisierung der ML-Pipeline
 
 ## Datenkontext
 
