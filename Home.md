@@ -9,3 +9,4 @@ Willkommen im Entwickler-Wiki! Hier findest du alle wichtigen Informationen zu u
 5. [Deployment](Deployment)
 6. [CI/CD](CI%2FCD)
 7. [Qualitätssicherung](Qualitätssicherung)
+8. [Getting Started](Getting-Started)
