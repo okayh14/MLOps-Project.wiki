@@ -122,7 +122,7 @@ Kopiert das gesamte Projekt inkl. versteckter Dateien (.env, .gitignore, etc.) v
 cd ~/myapp
 `
 
-Erneute Anmeldung auf der VM via SSH und Navigation in den /myapp Ordner
+Erneute Anmeldung auf der VM via SSH und Navigation in den /myapp Ordner.
 
 ### Schritt 12 – Docker Compose starten
 
