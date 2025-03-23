@@ -118,8 +118,34 @@ Die CI/CD-Pipeline läuft automatisch bei Push und Pull-Requests und umfasst:
 
 - Code Formatierung mit `Black`
 - Linting mit `Flake8`
-- Entfernung nicht genutzter Bibliotheken mit `Autoflake`
+- Entfernen ungenutzter Importe mit `Autoflake`
 - Unit und Integrationtests mit Testcoverage Monitoring
 - Testcoverage upload nach `Codecov`
 
 Durch einen Push und durch eine Pull-Request wir die CI/CD-Pipeline gestartet.
+
+## Branching-Strategie
+
+Zur strukturierten Zusammenarbeit im Team folgt dieses Projekt einer klaren Branching-Strategie:
+
+- `main`: Stabiler, getesteter Code. Repräsentiert die aktuelle, funktionierende Version.
+
+- `production`: Wird von `main` abgezweigt und dient für den Deployment auf Azure.
+
+- `develop`: Hauptentwicklungszweig. Hier fließen neue Features und Bugfixes ein.
+
+- `testing`: Dient zur Implementierung und Ausführung von Tests vor dem Merge in `main`.
+
+### Feature- und Bugfix-Branches
+
+**Neues Feature:**
+- branch von develop: feature/feature-name
+
+**Bugfix:**
+- branch von develop: bugfix/bug-name
+
+Sobald die Entwicklung eines Features oder Bugfixes abgeschlossen ist, wird der entsprechende Branch in den `develop` - Branch gemergt.
+
+Anschließend kann ein temporärer `testing`- Branch von `develop`erstellt werden, um umfassende Tests durchzuführen.
+
+Nach erfolgreichem Abschluss aller Tests und Code-Reviews wird der `develop`- Branch in den `main`- Branch gemergt, wodurch ein stabiler, produktionsreifer Stand sichergestellt wird.
