@@ -42,4 +42,43 @@ Die Web-Anwendung dient als Benutzeroberfläche. Sie sendet Features an den Orch
 
 ## 2.4 Struktur der Codebase
 
-- hier screenshot von der file struktur einfügen
+```bash
+MLOPS-PROJECT/
+│
+├── .github/                            # GitHub Actions – CI/CD Workflows (optional)
+│   └── workflows/
+│
+├── backend/                            # Backend mit Services für Daten, Modelle, Orchestrierung
+│   ├── data_service/                   # Datenbereitstellung & Preprocessing via FastAPI
+│   │   ├── api.py                      # Endpoints zur Abfrage vorbereiteter Daten
+│   │   ├── init.py                     # Lädt CSV-Daten in die Datenbank (falls leer)
+│   │   ├── models.py                   # SQLAlchemy ORM-Datenmodell
+│   │   ├── database.py                 # Session-Erzeugung & Engine
+│   │   ├── data_preparation.py         # Preprocessing-Funktionen (Nulls, Encoding etc.)
+│   │   └── data.csv                    # Beispieldaten für Initialisierung
+│   │
+│   ├── model_training/                 # Modelltraining, Inferenz & Modellmanagement
+│   │   ├── app.py                      # FastAPI Entry Point
+│   │   ├── model_training.py           # Trainings-Logik inkl. Preprocessing & Evaluation
+│   │   ├── inference.py                # Vorhersage mit serialisierten Modellen
+│   │   ├── model_registry.py           # Modellregistrierung via MLflow
+│   │   └── Dockerfile                  # Container-Definition für Trainingsservice
+│   │
+│   ├── Orchestrator/                   # Vermittlungs-API zwischen Frontend & Backend
+│   │   ├── orchestrator.py             # API-Endpunkte zur Steuerung (Prediction, Retrain)
+│   │   └── Dockerfile                  # Containerisierung für Orchestrator
+│
+├── frontend/                           # Streamlit App (Multi-Page Setup)
+│   ├── Home.py                         # Startseite: Einführung & Anleitung
+│   ├── Dockerfile                      # Containerisierung des Frontends
+│   └── pages/                          # Automatisch erkannte Streamlit Seiten
+│       ├── 1_Prediction.py             # Seite 1: Eingabe von Patientendaten & Vorhersage
+│       └── 2_Add Data & Retrain.py     # Seite 2: Neue Daten eintragen & Modelle neu trainieren
+│
+├── test/                               # Platzhalter für Unittests etc.
+│
+├── docker-compose.yml                  # Container-Orchestrierung aller Services
+├── .gitignore                          # Ignorierte Dateien für Git (.pyc, __pycache__, etc.)
+├── pyproject.toml                      # Build-Konfiguration für Abhängigkeiten etc.
+├── requirements.txt                    # Projektabhängigkeiten (nur global falls nötig)
+└── .flake8                             # Konfiguration für Code-Linting mit Flake8
