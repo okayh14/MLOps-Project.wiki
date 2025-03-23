@@ -9,25 +9,29 @@ Das System zur Einschätzung des Herzinfarktrisikos wurde modular aufgebaut und 
 
 Im Folgenden werden die zentralen Komponenten und ihre Aufgaben im Gesamtsystem beschrieben:
 
-### Model Service – Training & Inferenz
-
-Der Model Service ist zuständig für das Training neuer Modelle sowie deren Anwendung auf aktuelle Patientendaten. Über eine REST-API können vom Orchestrator gezielt Inferenz- oder Trainingsprozesse ausgelöst werden.
-
-Das Modellmanagement erfolgt über **MLflow**, wodurch alle trainierten Modelle versioniert und dokumentiert sind. So kann jederzeit auf ältere Modellversionen zurückgegriffen oder ein Modell reproduzierbar neu geladen werden. Diese Infrastruktur ist besonders im medizinischen Kontext entscheidend, um Änderungen an der Modellbasis nachvollziehbar und kontrollierbar zu gestalten.
-
-Neue Patientendaten, die über das Frontend eingegeben werden, lassen sich so gezielt für das Nachtrainieren von Modellen nutzen – ohne dass die Modelllogik im Service selbst verändert werden muss. Die konsequente Kapselung der Trainingslogik macht den Service langfristig erweiterbar, unabhängig davon, ob neue Algorithmen, Datenquellen oder Bewertungskriterien eingebunden werden.
 
 ### Data Service – Datenverarbeitung & Speicherung
 
-Der Data Service übernimmt die Validierung, Vorverarbeitung und Speicherung sämtlicher Patientendaten. Die Daten gelangen entweder direkt über das Frontend ins System oder werden initial über eine strukturierte CSV-Datei bereitgestellt.
+Der [Data Service](https://github.com/okayh14/MLOps-Project/wiki/Backend#data-service) übernimmt die Validierung, Vorverarbeitung und Speicherung sämtlicher Patientendaten. Die Daten gelangen entweder direkt über das Frontend ins System oder werden initial über eine strukturierte CSV-Datei bereitgestellt.
 
 Zur Speicherung dient eine **PostgreSQL-Datenbank**, in der neben den Eingabedaten auch Ground-Truth-Labels hinterlegt sind. Die Daten werden vor dem Speichern automatisch bereinigt, normalisiert und in ein standardisiertes Format überführt, sodass alle nachgelagerten Komponenten konsistent auf sie zugreifen können.
 
 Diese zentrale Datenhaltung ist nicht nur für die Modellqualität essenziell, sondern sorgt auch dafür, dass bei einem Modell-Retraining keine fehlerhaften oder unvollständigen Daten berücksichtigt werden. Durch die klare Trennung von Daten- und Modelllogik kann der Service unabhängig weiterentwickelt oder skaliert werden, ohne das Gesamtsystem zu beeinflussen.
 
+
+### Model Service – Training & Inferenz
+
+Der [Model Service](https://github.com/okayh14/MLOps-Project/wiki/Backend#model-service)
+ist zuständig für das Training neuer Modelle sowie deren Anwendung auf aktuelle Patientendaten. Über eine REST-API können vom Orchestrator gezielt Inferenz- oder Trainingsprozesse ausgelöst werden.
+
+Das Modellmanagement erfolgt über **MLflow**, wodurch alle trainierten Modelle versioniert und dokumentiert sind. So kann jederzeit auf ältere Modellversionen zurückgegriffen oder ein Modell reproduzierbar neu geladen werden. Diese Infrastruktur ist besonders im medizinischen Kontext entscheidend, um Änderungen an der Modellbasis nachvollziehbar und kontrollierbar zu gestalten.
+
+Neue Patientendaten, die über das Frontend eingegeben werden, lassen sich so gezielt für das Nachtrainieren von Modellen nutzen – ohne dass die Modelllogik im Service selbst verändert werden muss. Die konsequente Kapselung der Trainingslogik macht den Service langfristig erweiterbar, unabhängig davon, ob neue Algorithmen, Datenquellen oder Bewertungskriterien eingebunden werden.
+
 ### Orchestrator – Zentrale Steuerungseinheit
 
-Der Orchestrator übernimmt die komplette Koordination zwischen Frontend, Datenbank und Model Service. Er empfängt alle Benutzerinteraktionen – etwa Vorhersageanfragen oder neue Daten – und entscheidet, welcher nachgelagerte Service jeweils zuständig ist.
+Der [Orchestrator](https://github.com/okayh14/MLOps-Project/wiki/Backend#orchestrator-susanne)
+übernimmt die komplette Koordination zwischen Frontend, Datenbank und Model Service. Er empfängt alle Benutzerinteraktionen – etwa Vorhersageanfragen oder neue Daten – und entscheidet, welcher nachgelagerte Service jeweils zuständig ist.
 
 Diese Architekturentscheidung bringt mehrere Vorteile mit sich:
 
@@ -38,9 +42,10 @@ Diese Architekturentscheidung bringt mehrere Vorteile mit sich:
 
 Gerade im Kontext einer Pilotstudie mit begrenztem Umfang ist diese Struktur besonders vorteilhaft: Sie erlaubt es, einzelne Teile des Systems gezielt weiterzuentwickeln, ohne das Risiko, bestehende Abläufe unbeabsichtigt zu verändern. Gleichzeitig schafft sie eine belastbare Grundlage für eine potenzielle Skalierung in zukünftigen Versionen.
 
-### Frontend – Interaktive Oberfläche für medizinisches Personal
+## Frontend – Interaktive Oberfläche für medizinisches Personal
 
-Das Frontend wurde mit **Streamlit** als mehrseitige Webanwendung realisiert. Es richtet sich explizit an medizinisches Fachpersonal und bietet eine übersichtliche, auf das Wesentliche reduzierte Benutzeroberfläche. Die App besteht aus zwei zentralen Bereichen:
+Das [Frontend](https://github.com/okayh14/MLOps-Project/wiki/Frontend#frontendentwicklung-mit-streamlit)
+wurde mit **Streamlit** als mehrseitige Webanwendung realisiert. Es richtet sich explizit an medizinisches Fachpersonal und bietet eine übersichtliche, auf das Wesentliche reduzierte Benutzeroberfläche. Die App besteht aus zwei zentralen Bereichen:
 
 - **Prediction Page:** Hier können neue Patientendaten eingegeben und eine ML-gestützte Risikoabschätzung durchgeführt werden. Die Ergebnisse werden visuell aufbereitet und durch verschiedene Modellvarianten unterstützt.
 - **Retrain Page:** In Fällen, in denen das tatsächliche Risiko eines Patienten bekannt ist (z. B. nach bestätigter Diagnose), können diese anonymisierten Informationen eingespeist werden, um ein Retraining des Modells auszulösen.
