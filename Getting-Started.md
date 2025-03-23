@@ -22,11 +22,11 @@ dann das in main mergen
 - neuen api endpoint hinzufügen -> wie und wo
 - neue files hinzufügen: wie und wo
 - uvicorn requestst testen
-#
-MLOps Project
+
+# MLOps Project
 Dieses Projekt umfasst eine End-to-End-MLOps-Lösung, die Datenverarbeitung, Modelltraining, Inferenz und Orchestrierung über FastAPI-Microservices integriert. Das Projekt umfasst CI/CD-Automatisierung mit GitHub Actions und Testabdeckungsberichte über Codecov.
 
-##Overview
+## Overview
 Dieses Projekt modelliert eine vollständige MLOps-Pipeline mit modularer Microservices-Architektur:
 -**Data Service**: Datenbereinigung und -präprozessierung
 -**Model Training**: Training, Inferenz and Modellverwaltung
