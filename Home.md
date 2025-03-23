@@ -1,8 +1,11 @@
-Willkommen im Entwickler-Wiki! Hier findest du alle wichtigen Informationen zu unserem Projekt.
+# Willkommen im Entwickler-Wiki
 
-Wir empfehlen, zunächst die kapitel durch zu arbeiten um einen überblick über das projekt zu bekommen. dann kannst du mit dem aufsetzen des projekts / dem entwickeln bei dir lokal beginnen. dazu der getting started guide
+Dieses Wiki enthält alle relevanten Informationen zur Architektur, den einzelnen Komponenten, dem Testkonzept und der CI/CD-Pipeline des Projekts.
 
-## Inhaltsverzeichnis
+Für einen vollständigen Überblick empfehlen wir, die Kapitel der Reihenfolge nach durchzugehen.  
+Anleitungen zum lokalen Setup und zur Mitentwicklung findest du im Abschnitt [8. How to Contribute](https://github.com/okayh14/MLOps-Project/wiki/8.-How-to-Contribute).
+
+### Inhaltsverzeichnis
 
 1. [Use Case](1.-Use-Case)
 2. [Systemarchitektur](2.-Systemarchitektur)
