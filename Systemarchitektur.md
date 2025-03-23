@@ -3,23 +3,12 @@
 Die folgende Grafik zeigt ein Komponentendiagramm, welches die Architektur dieses Systems abbildet.
 ![image](https://github.com/user-attachments/assets/b0a4652f-a47c-41d5-a965-9c4215619535)
 
-## 2.2 Hauptbestandteile des Systems (susanne)
 Dieses Projekt bildet ein System zur Herzerkrankungsrisikoanalyse, das in mehreren Docker-Containern implementiert ist. Jeder Container beherbergt eine spezialisierte Komponente des Gesamtsystems.
-Im Zentrum des Systems befindet sich der Orchestrator, der als zentrale Koordinationseinheit fungiert. Der Orchestrator kommuniziert mit allen anderen Komponenten und steuert den Datenfluss zwischen ihnen. Er nimmt Anfragen von der Web-Anwendung entgegen und leitet diese entsprechend weiter. Der Data Service ist für die Datenverwaltung und -aufbereitung verantwortlich. E empfängt Rohdaten vom Orchestrator und sendet bereinigte Daten zurück und ist mit einer PostgreSQL-Datenbank verbunden. Diese Datenbank dient zur Speicherung aller Patientendaten und Trainingsmaterialien. 
+Im Zentrum des Systems befindet sich der Orchestrator, der als zentrale Koordinationseinheit fungiert. Der Orchestrator kommuniziert mit allen anderen Komponenten und steuert den Datenfluss zwischen ihnen. Er nimmt Anfragen von der Web-Anwendung entgegen und leitet diese entsprechend weiter. Der Data Service ist für die Datenverwaltung und -aufbereitung verantwortlich. Er empfängt Rohdaten vom Orchestrator und sendet bereinigte Daten zurück und ist mit einer PostgreSQL-Datenbank verbunden. Diese Datenbank dient zur Speicherung aller Patientendaten und Trainingsmaterialien. 
 Der Model Service bildet das Modelltraining ab und stellt Modelle für die Inferenz zur Verfügung. Der Model Service empfängt Daten vom Orchestrator, mit dem er die Modelle entweder trainiert oder diese auf die Daten anwendet um Vorhersagen zu generieren und zurückzuschicken. MLflow wurde in den Model Service integriert und dient zur Verwaltung des Modelllebenszyklus, einschließlich Training, Versionierung und Bereitstellung. 
 Die Web-Anwendung dient als Benutzeroberfläche. Sie sendet Features an den Orchestrator und empfängt die fertigen Vorhersagen zur Anzeige für den Endbenutzer.
 
-## 2.3 Tech-Stack
-
-- alle tools und libraries beschreiben
-- begründung warum wir sie genutzt haben
-- fastapi
-- streamlit
-- docker
-- pytest
-- black (code formatter)
-- flake8 (linter)
-- ... ? 
+## 2.2 Tech-Stack
 
 | **Komponente**              | **Technologie**             | **Begründung für die Auswahl** |
 |-----------------------------|------------------------------|--------------------------------|
@@ -40,7 +29,7 @@ Die Web-Anwendung dient als Benutzeroberfläche. Sie sendet Features an den Orch
 | **Modell-Registry**         | `MLflow`                    | MLflow wird genutzt, um trainierte Modelle versioniert zu verwalten, zu vergleichen und wieder abzurufen. Dies ermöglicht konsistente Experimente und eine bessere Nachvollziehbarkeit im Lebenszyklus eines Modells. |
 
 
-## 2.4 Projektstruktur – Heart Attack Risk Prediction (MLOps-Project)
+## 2.3 Projektstruktur – Heart Attack Risk Prediction (MLOps-Project)
 
 ```bash
 MLOPS-PROJECT/
