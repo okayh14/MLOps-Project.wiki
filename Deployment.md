@@ -58,12 +58,12 @@ Erzeugt eine neue Azure-Ressourcengruppe, in der alle Ressourcen (VM, IP-Adresse
 ### 🔹 Schritt 5 – Virtuelle Maschine erstellen
 
 `az vm create 
-  --resource-group $RG_NAME `
-  --name $VM_NAME `
-  --image Ubuntu2204 `
-  --size $VM_SIZE `
-  --admin-username $ADMIN_USER `
-  --ssh-key-value (Get-Content "$HOME\.ssh\id_rsa.pub" -Raw).Trim() `
+  --resource-group $RG_NAME 
+  --name $VM_NAME 
+  --image Ubuntu2204 
+  --size $VM_SIZE 
+  --admin-username $ADMIN_USER 
+  --ssh-key-value (Get-Content "$HOME\.ssh\id_rsa.pub" -Raw).Trim() 
   --output json
 `
 
