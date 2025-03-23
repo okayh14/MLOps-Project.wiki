@@ -40,7 +40,7 @@ Die Web-Anwendung dient als Benutzeroberfläche. Sie sendet Features an den Orch
 | **Modell-Registry**         | `MLflow`                    | MLflow wird genutzt, um trainierte Modelle versioniert zu verwalten, zu vergleichen und wieder abzurufen. Dies ermöglicht konsistente Experimente und eine bessere Nachvollziehbarkeit im Lebenszyklus eines Modells. |
 
 
-## 2.4 Struktur der Codebase
+## 2.4 Projektstruktur – Heart Attack Risk Prediction (MLOps-Project)
 
 ```bash
 MLOPS-PROJECT/
@@ -75,10 +75,29 @@ MLOPS-PROJECT/
 │       ├── 1_Prediction.py             # Seite 1: Eingabe von Patientendaten & Vorhersage
 │       └── 2_Add Data & Retrain.py     # Seite 2: Neue Daten eintragen & Modelle neu trainieren
 │
-├── test/                               # Platzhalter für Unittests etc.
+├── test/                               # Teststruktur (Unit + Integration + Mocks)
+│   ├── integration/                    # Integrationstests: Services + APIs kombiniert testen
+│   │   ├── conftest.py                 # Fixtures & Setup für Tests
+│   │   ├── test_data_preparation.py    # Tests für Preprocessing im Verbund
+│   │   ├── test_data_service_api.py    # Test der FastAPI-Endpunkte im data_service
+│   │   ├── test_model_registry.py      # Testet Registry-Verhalten über MLflow
+│   │   ├── test_model_training_api.py  # End-to-End Test der Trainings-API
+│   │   └── test_model_training.py      # Integration von Training mit Daten
+│   │
+│   ├── unit/                           # Klassische Unittests auf Methodenebene
+│   │   ├── test_data_preparation.py    # Testet Datenbereinigung & Feature-Handling
+│   │   ├── test_model_registry.py      # Logik der Modellregistrierung einzeln testen
+│   │   ├── test_model_training.py      # Trainingsfunktionen isoliert testen
+│   │   ├── test_inference.py           # Vorhersagelogik (Prediction) ohne Server
+│   │   └── __init__.py
+│   │
+│   ├── mocks/                          # Mock-Dateien (z.B. Dummy-Datenbanken)
+│   │   └── database.py                 # Mocked DB für isolierte Tests
+│   │
+│   └── __init__.py
 │
-├── docker-compose.yml                  # Container-Orchestrierung aller Services
+├── docker-compose.yml                  # Docker Multi-Container Setup
 ├── .gitignore                          # Ignorierte Dateien für Git (.pyc, __pycache__, etc.)
-├── pyproject.toml                      # Build-Konfiguration für Abhängigkeiten etc.
-├── requirements.txt                    # Projektabhängigkeiten (nur global falls nötig)
-└── .flake8                             # Konfiguration für Code-Linting mit Flake8
+├── pyproject.toml                      # Projekt- & Build-Setup (z. B. für Black, Linting etc.)
+├── requirements.txt                    # Projektabhängigkeiten (falls zentral benötigt)
+└── .flake8                             # Linter-Konfiguration für sauberen Code-Stil
