@@ -132,7 +132,7 @@ docker compose up
 
 Start der Docker-Container auf der VM.
 
-### 🔹 Schritt 13 – (Optional) DNS-Namen für deine VM setzen
+### 🔹 Schritt 13 – (Optional) DNS-Namen für die VM setzen
 
 `az network public-ip update 
   --name myDockerVMPublicIP 
@@ -140,4 +140,4 @@ Start der Docker-Container auf der VM.
   --dns-name predictmyheart
 `
 
-Optional kann der öffentlichen IP-Adresse ein DNS-Namen zugewiesen werden. Danach ist die Anwendung z. B. unter http://predictmyheart.westeurope.cloudapp.azure.com:8501 erreichbar.
+Optional kann der öffentlichen IP-Adresse ein DNS-Name zugewiesen werden. Danach ist die Anwendung z. B. unter http://predictmyheart.westeurope.cloudapp.azure.com:8501 erreichbar.
