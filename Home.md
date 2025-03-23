@@ -1,5 +1,7 @@
 Willkommen im Entwickler-Wiki! Hier findest du alle wichtigen Informationen zu unserem Projekt.
 
+Wir empfehlen, zunächst die kapitel durch zu arbeiten um einen überblick über das projekt zu bekommen. dann kannst du mit dem aufsetzen des projekts / dem entwickeln bei dir lokal beginnen. dazu der getting started guide
+
 ## Inhaltsverzeichnis
 
 1. [Use Case](Use-Case)
