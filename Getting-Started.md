@@ -28,9 +28,9 @@ Dieses Projekt umfasst eine End-to-End-MLOps-Lösung, die Datenverarbeitung, Mod
 
 ## Overview
 Dieses Projekt modelliert eine vollständige MLOps-Pipeline mit modularer Microservices-Architektur:
--**Data Service**: Datenbereinigung und -präprozessierung
--**Model Training**: Training, Inferenz and Modellverwaltung
--**Orchestrator**: Koordinierung der Services und API Management
+- **Data Service**: Datenbereinigung und -präprozessierung
+- **Model Training**: Training, Inferenz and Modellverwaltung
+- **Orchestrator**: Koordinierung der Services und API Management
 
 Directory Structure
 ```
