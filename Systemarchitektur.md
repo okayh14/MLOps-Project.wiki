@@ -3,10 +3,57 @@
 Die folgende Grafik zeigt ein Komponentendiagramm, welches die Architektur dieses Systems abbildet.
 ![image](https://github.com/user-attachments/assets/b0a4652f-a47c-41d5-a965-9c4215619535)
 
-Dieses Projekt bildet ein System zur Herzerkrankungsrisikoanalyse, das in mehreren Docker-Containern implementiert ist. Jeder Container beherbergt eine spezialisierte Komponente des Gesamtsystems.
-Im Zentrum des Systems befindet sich der Orchestrator, der als zentrale Koordinationseinheit fungiert. Der Orchestrator kommuniziert mit allen anderen Komponenten und steuert den Datenfluss zwischen ihnen. Er nimmt Anfragen von der Web-Anwendung entgegen und leitet diese entsprechend weiter. Der Data Service ist für die Datenverwaltung und -aufbereitung verantwortlich. Er empfängt Rohdaten vom Orchestrator und sendet bereinigte Daten zurück und ist mit einer PostgreSQL-Datenbank verbunden. Diese Datenbank dient zur Speicherung aller Patientendaten und Trainingsmaterialien. 
-Der Model Service bildet das Modelltraining ab und stellt Modelle für die Inferenz zur Verfügung. Der Model Service empfängt Daten vom Orchestrator, mit dem er die Modelle entweder trainiert oder diese auf die Daten anwendet um Vorhersagen zu generieren und zurückzuschicken. MLflow wurde in den Model Service integriert und dient zur Verwaltung des Modelllebenszyklus, einschließlich Training, Versionierung und Bereitstellung. 
-Die Web-Anwendung dient als Benutzeroberfläche. Sie sendet Features an den Orchestrator und empfängt die fertigen Vorhersagen zur Anzeige für den Endbenutzer.
+### Komponentenbeschreibung
+
+Das System zur Einschätzung des Herzinfarktrisikos wurde modular aufgebaut und vollständig containerisiert. Die Architektur basiert auf mehreren lose gekoppelten Services, die jeweils eine klar umrissene Aufgabe übernehmen – von der Datenverarbeitung über das Modelltraining bis hin zur Interaktion mit den Nutzer:innen. Die gesamte Infrastruktur wird über Docker orchestriert, was eine saubere Trennung der Verantwortlichkeiten, einfache Wartbarkeit und flexible Weiterentwicklung ermöglicht.
+
+Im Folgenden werden die zentralen Komponenten und ihre Aufgaben im Gesamtsystem beschrieben:
+
+### Model Service – Training & Inferenz
+
+Der Model Service ist zuständig für das Training neuer Modelle sowie deren Anwendung auf aktuelle Patientendaten. Über eine REST-API können vom Orchestrator gezielt Inferenz- oder Trainingsprozesse ausgelöst werden.
+
+Das Modellmanagement erfolgt über **MLflow**, wodurch alle trainierten Modelle versioniert und dokumentiert sind. So kann jederzeit auf ältere Modellversionen zurückgegriffen oder ein Modell reproduzierbar neu geladen werden. Diese Infrastruktur ist besonders im medizinischen Kontext entscheidend, um Änderungen an der Modellbasis nachvollziehbar und kontrollierbar zu gestalten.
+
+Neue Patientendaten, die über das Frontend eingegeben werden, lassen sich so gezielt für das Nachtrainieren von Modellen nutzen – ohne dass die Modelllogik im Service selbst verändert werden muss. Die konsequente Kapselung der Trainingslogik macht den Service langfristig erweiterbar, unabhängig davon, ob neue Algorithmen, Datenquellen oder Bewertungskriterien eingebunden werden.
+
+### Data Service – Datenverarbeitung & Speicherung
+
+Der Data Service übernimmt die Validierung, Vorverarbeitung und Speicherung sämtlicher Patientendaten. Die Daten gelangen entweder direkt über das Frontend ins System oder werden initial über eine strukturierte CSV-Datei bereitgestellt.
+
+Zur Speicherung dient eine **PostgreSQL-Datenbank**, in der neben den Eingabedaten auch Ground-Truth-Labels hinterlegt sind. Die Daten werden vor dem Speichern automatisch bereinigt, normalisiert und in ein standardisiertes Format überführt, sodass alle nachgelagerten Komponenten konsistent auf sie zugreifen können.
+
+Diese zentrale Datenhaltung ist nicht nur für die Modellqualität essenziell, sondern sorgt auch dafür, dass bei einem Modell-Retraining keine fehlerhaften oder unvollständigen Daten berücksichtigt werden. Durch die klare Trennung von Daten- und Modelllogik kann der Service unabhängig weiterentwickelt oder skaliert werden, ohne das Gesamtsystem zu beeinflussen.
+
+### Orchestrator – Zentrale Steuerungseinheit
+
+Der Orchestrator übernimmt die komplette Koordination zwischen Frontend, Datenbank und Model Service. Er empfängt alle Benutzerinteraktionen – etwa Vorhersageanfragen oder neue Daten – und entscheidet, welcher nachgelagerte Service jeweils zuständig ist.
+
+Diese Architekturentscheidung bringt mehrere Vorteile mit sich:
+
+- **Skalierbarkeit:** Da die einzelnen Services entkoppelt sind, lassen sie sich unabhängig voneinander aktualisieren, austauschen oder skalieren.
+- **Wartbarkeit:** Neue Features oder Logikänderungen müssen nur im Orchestrator angepasst werden, ohne tiefer in die Fachlogik der Services einzugreifen.
+- **Klarheit im Datenfluss:** Der gesamte Prozess von der Dateneingabe bis zur Modellantwort bleibt nachvollziehbar, was besonders im medizinischen Umfeld wichtig ist.
+- **Sicherheit und Kontrolle:** Nur der Orchestrator spricht direkt mit mehreren Komponenten, was die Angriffsfläche reduziert und zentrale Prüfmechanismen ermöglicht.
+
+Gerade im Kontext einer Pilotstudie mit begrenztem Umfang ist diese Struktur besonders vorteilhaft: Sie erlaubt es, einzelne Teile des Systems gezielt weiterzuentwickeln, ohne das Risiko, bestehende Abläufe unbeabsichtigt zu verändern. Gleichzeitig schafft sie eine belastbare Grundlage für eine potenzielle Skalierung in zukünftigen Versionen.
+
+### Frontend – Interaktive Oberfläche für medizinisches Personal
+
+Das Frontend wurde mit **Streamlit** als mehrseitige Webanwendung realisiert. Es richtet sich explizit an medizinisches Fachpersonal und bietet eine übersichtliche, auf das Wesentliche reduzierte Benutzeroberfläche. Die App besteht aus zwei zentralen Bereichen:
+
+- **Prediction Page:** Hier können neue Patientendaten eingegeben und eine ML-gestützte Risikoabschätzung durchgeführt werden. Die Ergebnisse werden visuell aufbereitet und durch verschiedene Modellvarianten unterstützt.
+- **Retrain Page:** In Fällen, in denen das tatsächliche Risiko eines Patienten bekannt ist (z. B. nach bestätigter Diagnose), können diese anonymisierten Informationen eingespeist werden, um ein Retraining des Modells auszulösen.
+
+Der Trainingsprozess wird dabei gezielt blockierend umgesetzt. **Während des Retrainings ist das System kurzzeitig nicht verfügbar.** Diese Einschränkung wurde bewusst akzeptiert, da:
+
+- Retrainings selten durchgeführt werden (typischerweise weniger als einmal pro Monat),
+- die Trainingszeit mit etwa 10 Minuten überschaubar ist,
+- der primäre Anwendungsfall – die Prognose – nicht im Tagesbetrieb unterbrochen werden muss, sofern Retrainings außerhalb der Kernzeiten durchgeführt werden,
+- **ein paralleles Training die Systemkomplexität erheblich erhöhen würde**, ohne im aktuellen Use Case einen messbaren Mehrwert zu liefern.
+
+In Summe ist diese Lösung einfach, stabil und für den realistischen Praxisbetrieb ausreichend – insbesondere im Hinblick auf die Forschungsnutzung, die geringe Häufigkeit von Trainingsfällen und die notwendige Transparenz im medizinischen Kontext.
+
 
 ## 2.2 Tech-Stack
 
