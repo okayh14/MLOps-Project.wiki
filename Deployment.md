@@ -32,10 +32,10 @@ Anmeldung beim Azure-Konto. Ein Browserfenster öffnet sich zur Authentifizierun
 
 ### 🔹 Schritt 2 – SSH-Key erzeugen
 
-`ssh-keygen -t rsa -b 2048`
+`ssh-keygen -t rsa -b 2048 -f ~/.ssh/id_rsa_vm`
 
 Erstellt ein neues Schlüsselpaar mit dem Namen id_rsa_vm. Dieser Key wird später für die Anmeldung bei der VM genutzt.
-Die Dateien werden unter ~/.ssh/id_rsa_vm (privat) und ~/.ssh/id_rsa_vm.pub (öffentlich) abgelegt.
+
 
 ### 🔹 Schritt 3 – Wichtige Variablen in PowerShell setzen
 
@@ -45,7 +45,7 @@ $VM_NAME = "myDockerVM"
 $LOCATION = "westeurope"         
 $VM_SIZE = "Standard_B1s"
 $ADMIN_USER = "azureuser"
-$SSH_KEY = Get-Content "$HOME\.ssh\id_rsa.pub"`
+$SSH_KEY = Get-Content "$HOME\.ssh\id_rsa_vm.pub"`
 
 Legt die wichtigsten Parameter für das Deployment fest: Ressourcenname, VM-Größe, Region, Benutzername und den öffentlichen SSH-Key.
 
@@ -63,7 +63,7 @@ Erzeugt eine neue Azure-Ressourcengruppe, in der alle Ressourcen (VM, IP-Adresse
   --image Ubuntu2204 
   --size $VM_SIZE 
   --admin-username $ADMIN_USER 
-  --ssh-key-value (Get-Content "$HOME\.ssh\id_rsa.pub" -Raw).Trim() 
+  --ssh-key-value (Get-Content "$HOME\.ssh\id_rsa_vm.pub" -Raw).Trim() 
   --output json
 `
 
