@@ -134,9 +134,9 @@ Start der Docker-Container auf der VM.
 
 ### 🔹 Schritt 13 – (Optional) DNS-Namen für deine VM setzen
 
-`az network public-ip update `
-  --name myDockerVMPublicIP `
-  --resource-group $RG_NAME `
+`az network public-ip update 
+  --name myDockerVMPublicIP 
+  --resource-group $RG_NAME 
   --dns-name predictmyheart
 `
 
