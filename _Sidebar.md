@@ -1,10 +1,10 @@
-## Inhaltsverzeichnis
+## Entwickler-Wiki
 
 1. [Use Case](1.-Use-Case)
 2. [Systemarchitektur](2.-Systemarchitektur)
 3. [Backend](3.-Backend)
 4. [Frontend](4.-Frontend)
 5. [Deployment](5.-Deployment)
-6. [CI/CD](6.-CI%2FCD)
+6. [CI/CD](6.-CI/CD)
 7. [Qualitätssicherung](7.-Qualitätssicherung)
 8. [Getting Started](8.-Getting-Started)
