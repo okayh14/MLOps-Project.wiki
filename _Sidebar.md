@@ -7,3 +7,4 @@
 5. [Deployment](Deployment)
 6. [CI/CD](CI/CD)
 7. [Qualitätssicherung](Qualitätssicherung)
+8. [Getting Started](Getting-Started)
