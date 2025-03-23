@@ -1,4 +1,4 @@
-# Willkommen im Entwickler-Wiki
+Willkommen im Entwickler-Wiki!
 
 Dieses Wiki enthält alle relevanten Informationen zur Architektur, den einzelnen Komponenten, dem Testkonzept und der CI/CD-Pipeline des Projekts.
 
