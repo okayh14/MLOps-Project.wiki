@@ -37,7 +37,7 @@ Anmeldung beim Azure-Konto. Ein Browserfenster öffnet sich zur Authentifizierun
 Erstellt ein neues Schlüsselpaar mit dem Namen id_rsa_vm. Dieser Key wird später für die Anmeldung bei der VM genutzt.
 Die Dateien werden unter ~/.ssh/id_rsa_vm (privat) und ~/.ssh/id_rsa_vm.pub (öffentlich) abgelegt.
 
-### Schritt 3 – Wichtige Variablen in PowerShell setzen
+### 🔹 Schritt 3 – Wichtige Variablen in PowerShell setzen
 
 `# Variablen setzen
 $RG_NAME = "myDockerVM-rg"
@@ -49,13 +49,13 @@ $SSH_KEY = Get-Content "$HOME\.ssh\id_rsa.pub"`
 
 Legt die wichtigsten Parameter für das Deployment fest: Ressourcenname, VM-Größe, Region, Benutzername und den öffentlichen SSH-Key.
 
-### Schritt 4 – Ressourcengruppe erstellen
+### 🔹 Schritt 4 – Ressourcengruppe erstellen
 
 `az group create --name $RG_NAME --location $LOCATION`
 
 Erzeugt eine neue Azure-Ressourcengruppe, in der alle Ressourcen (VM, IP-Adresse, Netzwerk etc.) gesammelt werden.
 
-### Schritt 5 – Virtuelle Maschine erstellen
+### 🔹 Schritt 5 – Virtuelle Maschine erstellen
 
 `az vm create 
   --resource-group $RG_NAME `
@@ -69,7 +69,7 @@ Erzeugt eine neue Azure-Ressourcengruppe, in der alle Ressourcen (VM, IP-Adresse
 
 Erstellt eine neue VM mit Ubuntu 22.04, bindet den SSH-Key und gibt die Konfiguration als JSON aus. Die Ausgabe enthält u.a. die öffentliche IP-Adresse der VM – sollte notiert werden.
 
-### Schritt 6 – Ports für die Anwendung öffnen
+### 🔹 Schritt 6 – Ports für die Anwendung öffnen
 
 `az vm open-port --resource-group $RG_NAME --name $VM_NAME --port 22 --priority 1000
 az vm open-port --resource-group $RG_NAME --name $VM_NAME --port 8501 --priority 1010
@@ -87,7 +87,7 @@ az vm open-port --resource-group $RG_NAME --name $VM_NAME --port 8003 --priority
 
 Verbindet sich per SSH mit der VM. Ersetze <VM-IP> durch die öffentliche IP, die im vorherigen Schritt notiert wurde.
 
-### Schritt 8 – Docker & Docker Compose auf der VM installieren
+### 🔹 Schritt 8 – Docker & Docker Compose auf der VM installieren
 
 `sudo apt update
 sudo apt install -y docker.io docker-compose
